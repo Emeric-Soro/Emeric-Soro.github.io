@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Eméric Soro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: factuel et direct, a la premiere personne; chaque phrase porte un outil, un chiffre ou une date
+   IDEA: le verre comme couche de raffinage, la donnee brute traverse des plaques bronze, silver et gold
+   PICTURE: une raffinerie de verre ou les particules changent de couleur et ou les rejets sont ecartes
+   COLOUR and TYPE: givre ou nuit, metaux bronze, argent et or, aurores qui changent avec chaque page; Syne et Instrument Sans
+   LAYOUT: vues par hash, accueil en bento asymetrique, etudes de cas en piste numerotee, labo en maconnerie */
+@property --a1{syntax:'<color>';inherits:true;initial-value:#ffb08a}
+@property --a2{syntax:'<color>';inherits:true;initial-value:#8ec9f2}
+@property --a3{syntax:'<color>';inherits:true;initial-value:#ffd872}
+:root{color-scheme:light dark;--bg:light-dark(#f1f3f8,#10142a);--ink:light-dark(#141a2e,#eef1f8);--mute:light-dark(#556079,#a5aec6);--glass:light-dark(rgba(255,255,255,.46),rgba(255,255,255,.06));--glass2:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));--edge:light-dark(rgba(255,255,255,.88),rgba(255,255,255,.14));--line:light-dark(rgba(20,26,46,.12),rgba(255,255,255,.12));--shc:light-dark(rgba(20,26,46,.32),rgba(0,0,0,.55));--btn:light-dark(#141a2e,#eef1f8);--btnfg:light-dark(#fff,#141a2e);--mint:#2bb98a;--aur:.95;transition:--a1 1.4s ease,--a2 1.4s ease,--a3 1.4s ease}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--aur:.5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--aur:.5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Syne,'Instrument Sans',sans-serif;font-weight:700;line-height:1.04;margin:0;text-wrap:balance;letter-spacing:-.015em}
+p{margin:0}a{color:inherit}button{font:inherit;color:inherit}
+code{font:14px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:break-word}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--edge);border-radius:24px}
+.lift{box-shadow:0 26px 54px -30px var(--shc),inset 0 1px 0 var(--edge)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:6px 13px;border-radius:999px;background:var(--glass2);border:1px solid var(--edge);text-decoration:none}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--edge);background:var(--glass2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-weight:600;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--btn);color:var(--btnfg);border-color:transparent}
+.mute{color:var(--mute)}.n{white-space:nowrap}
+.sec{padding-top:100px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px 40px;margin-bottom:30px}
+.sh h2{font-size:clamp(38px,5vw,64px);font-weight:800;letter-spacing:-.035em}.sh p{max-width:40ch;color:var(--mute)}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{from{stroke-dashoffset:1}}@keyframes fade{from{opacity:0}}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}h1[tabindex]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<noscript><style>.view[hidden]{display:block!important}</style></noscript>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="wipec" aria-hidden="true"><div class="wipe" id="wipe"><b id="wipet"></b></div></div>
+<style>
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden;opacity:var(--aur);pointer-events:none}
+.aurora i{position:absolute;width:72vmax;aspect-ratio:1;border-radius:50%}
+.aurora i:nth-child(1){background:radial-gradient(circle,var(--a1),transparent 62%);top:-30vmax;left:-20vmax;animation:dr1 28s ease-in-out infinite alternate}
+.aurora i:nth-child(2){background:radial-gradient(circle,var(--a2),transparent 62%);top:6vh;right:-32vmax;animation:dr2 34s ease-in-out infinite alternate}
+.aurora i:nth-child(3){background:radial-gradient(circle,var(--a3),transparent 62%);bottom:-40vmax;left:10vw;animation:dr3 31s ease-in-out infinite alternate}
+@keyframes dr1{to{transform:translate(22vw,18vh) scale(1.12)}}@keyframes dr2{to{transform:translate(-20vw,24vh) scale(.9)}}@keyframes dr3{to{transform:translate(-12vw,-22vh) scale(1.16)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wipec{position:fixed;inset:0;z-index:90;overflow:hidden;pointer-events:none}
+.wipe{position:absolute;top:0;bottom:0;left:-25vw;width:150vw;pointer-events:none;display:grid;place-items:center;transform:translateX(-110%) skewX(-10deg);background:linear-gradient(100deg,color-mix(in oklab,var(--a1) 45%,transparent),color-mix(in oklab,var(--a2) 40%,transparent));-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);border-inline:1px solid var(--edge)}
+.wipe b{transform:skewX(10deg);font:800 clamp(44px,9vw,128px)/1 Syne,sans-serif;letter-spacing:-.04em;padding:0 26vw;text-align:center}
+.nav{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;max-width:calc(100% - 20px);box-shadow:0 14px 34px -20px var(--shc)}
+.logo{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:800 15px/1 Syne,sans-serif;text-decoration:none;color:#141a2e;background:conic-gradient(from 200deg,#ffb08a,#ffd872,#8ec9f2,#b9a7f5,#ffb08a)}
+.links{display:flex;gap:2px;overflow-x:auto}
+.links a,.links button{flex:none;display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;text-decoration:none;font-weight:500;border:0;background:none;cursor:pointer}
+.links a:hover,.links button:hover,.links [aria-current]{background:var(--glass2);box-shadow:inset 0 0 0 1px var(--edge)}
+@media(max-width:420px){.links a,.links button{padding:0 10px;font-size:15px}}
+</style>
+<header class="nav glass">
+<a class="logo" href="#accueil" data-go="accueil" aria-label="Accueil">ES</a>
+<nav class="links" aria-label="Navigation principale"><a href="#accueil" data-go="accueil" data-scroll="work">Projets</a><a href="#labo" data-go="labo">Labo</a><a href="#parcours" data-go="parcours">Parcours</a><button type="button" data-scroll="contact">Contact</button></nav>
+</header>
+
+<main>
+<section class="view" data-view="accueil" data-title="Accueil" data-pal="#ffb08a,#8ec9f2,#ffd872" aria-label="Accueil">
+<style>
+.hero{padding-top:116px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:28px 56px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in oklab,var(--mint) 25%,transparent)}
+.name{font-size:clamp(58px,8.4vw,124px);font-weight:800;line-height:.84;letter-spacing:-.05em;margin:26px 0 30px}
+.name span{display:block}.name span+span{padding-left:.74em}
+.lead{font-size:21px;line-height:1.45;max-width:32ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.where{margin-top:16px;font-size:14px}
+.mwrap{position:relative;width:100%;max-width:520px;margin-inline:auto}
+.medal{position:relative;width:100%;aspect-ratio:1/1.08;--mx:0;--my:0}
+.medal canvas{position:absolute;inset:0;width:100%;height:100%;animation:fade 1.2s .9s both}
+.pane{position:absolute;left:50%;width:58%;aspect-ratio:1/.56;translate:-50% -50%;transition:transform .6s cubic-bezier(.2,.7,.2,1);animation:drop 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;translate:-50% -130%}}
+.pane i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.pane .fc{background:linear-gradient(140deg,color-mix(in oklab,var(--t) 50%,rgba(255,255,255,.2)),color-mix(in oklab,var(--t) 20%,transparent) 80%);-webkit-backdrop-filter:blur(4px) saturate(180%);backdrop-filter:blur(4px) saturate(180%)}
+.pane svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pane .rim{fill:none;stroke:#fff;stroke-opacity:.95;stroke-width:1.4;vector-effect:non-scaling-stroke}.pane .bd{fill:color-mix(in oklab,var(--t),#1b1433 28%);fill-opacity:.9}
+.p1{top:31%;z-index:3;--t:#e0875a;transform:translate(calc(var(--mx)*18px),calc(var(--my)*12px));animation-delay:.1s}
+.p2{top:50%;z-index:2;--t:#a9c3e0;transform:translate(calc(var(--mx)*11px),calc(var(--my)*7px));animation-delay:.28s}
+.p3{top:69%;z-index:1;--t:#f2be3d;transform:translate(calc(var(--mx)*5px),calc(var(--my)*3px));animation-delay:.46s}
+.msrc,.mbi{position:absolute;left:50%;translate:-50% 0;z-index:4;display:flex;align-items:center;gap:9px;padding:8px 14px;border-radius:16px;font-size:14px;font-weight:600;animation:fade .8s .7s both}
+.msrc{top:1%;transform:translate(calc(var(--mx)*22px),calc(var(--my)*14px));transition:transform .6s}
+.mbi{bottom:0}
+.msrc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.mbi svg{width:44px;height:30px}.mbi rect{fill:#8ec9f2}.mbi rect:nth-child(3){fill:#f2be3d}
+.legend{position:absolute;inset:0;pointer-events:none;animation:fade .8s .9s both}
+.ml{position:absolute;width:138px;font-size:14px;line-height:1.35;color:var(--mute)}
+.ml b{display:block;font:700 17px/1.2 Syne,sans-serif;color:var(--ink);margin-bottom:2px}
+.ml::before{content:"";position:absolute;top:10px;width:24px;height:1px;background:currentColor;opacity:.6}
+.ml.r{left:calc(79% + 12px)}.ml.r::before{right:calc(100% + 4px)}
+.ml.l{right:calc(79% + 12px);text-align:right}.ml.l::before{left:calc(100% + 4px)}
+.m1{top:calc(31% - 12px)}.m2,.rj{top:calc(50% - 12px)}.m3{top:calc(69% - 12px)}
+@media(max-width:1080px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.legend{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:18px}.ml{position:static;width:auto;text-align:left!important}.ml::before{display:none}}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:26px;text-decoration:none;min-height:270px}
+.card::before{content:"";position:absolute;z-index:-1;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--c1),transparent 66%);top:-30%;right:-22%;opacity:.8;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover::before{transform:translate(-10%,12%) scale(1.12)}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,-20%),rgba(255,255,255,.55),transparent 40%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
+.card:hover::after{opacity:1}
+.card h3{font-size:24px;line-height:1.12;margin:12px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.more{display:inline-block;margin-top:14px;font-weight:600;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:color-mix(in oklab,var(--ink) 30%,transparent);transition:text-decoration-color .3s}
+.card:hover .more{text-decoration-color:var(--ink)}
+.k-ecom{grid-column:span 7;grid-row:span 2;border-radius:36px;padding:32px}
+.k-mid{grid-column:span 5}.k-sm{grid-column:span 4}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.k-ecom{grid-column:1/-1;grid-row:auto}.k-mid,.k-sm{grid-column:span 1}}
+@media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.bento>*{grid-column:1/-1!important}}
+.v-stack{flex:1;display:grid;place-items:center;min-height:210px;filter:drop-shadow(0 18px 22px rgba(20,26,46,.18))}
+.vs{position:relative;width:100%;height:clamp(210px,24vw,300px)}
+.v-stack i{position:absolute;left:50%;width:min(330px,74%);aspect-ratio:1/.56;translate:-50% 0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.v-stack .d1{top:0;background:linear-gradient(135deg,#ffdcc6,#e0875a)}.v-stack .d2{top:22%;background:linear-gradient(135deg,#fff,#a9c3e0)}.v-stack .d3{top:44%;background:linear-gradient(135deg,#fff0b8,#f2be3d)}
+.card:hover .v-stack i{animation:bob 2.6s ease-in-out infinite}.card:hover .v-stack .d2{animation-delay:.2s}.card:hover .v-stack .d3{animation-delay:.4s}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.v-num b{display:block;font:800 clamp(40px,4.3vw,58px)/.95 Syne,sans-serif;letter-spacing:-.05em;white-space:nowrap}
+.v-num span{display:block;margin-top:10px;font-size:14px;color:var(--mute);max-width:28ch}
+.bar{display:block;height:6px;border-radius:6px;background:var(--line);margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--c1),var(--c2));transform-origin:left}
+.card:hover .bar i{animation:fill 1.6s cubic-bezier(.2,.7,.2,1)}
+@keyframes fill{from{transform:scaleX(0)}}
+.v-star{width:100%;max-width:320px;height:auto}
+.v-star path{fill:none;stroke:var(--ink);stroke-opacity:.4;stroke-width:1.6;stroke-dasharray:1}
+.v-star circle{fill:var(--glass2);stroke:var(--ink);stroke-opacity:.35}.v-star .cc{fill:var(--c1);stroke:none}
+.card:hover .v-star path{animation:draw 1.2s cubic-bezier(.2,.7,.2,1)}
+.v-led{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.v-led li{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--edge);font-size:14px;font-weight:600}
+.v-led svg{width:20px;height:20px}.v-led path{fill:none;stroke:var(--mint);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.card:hover .v-led path{animation:draw .6s ease-out both}.card:hover .v-led li:nth-child(2) path{animation-delay:.25s}.card:hover .v-led li:nth-child(3) path{animation-delay:.5s}
+.v-loop{position:relative;width:150px;aspect-ratio:1}
+.v-loop::before{content:"";position:absolute;inset:14px;border-radius:50%;border:1.5px dashed color-mix(in oklab,var(--ink) 35%,transparent)}
+.v-loop .orb{position:absolute;inset:0}.card:hover .v-loop .orb{animation:spin 6s linear infinite}
+.v-loop .orb i{position:absolute;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--edge)}
+.v-loop .o1{left:56px;top:-5px}.v-loop .o2{left:109px;top:87px}.v-loop .o3{left:3px;top:87px}
+.v-loop .orb svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card:hover .v-loop .orb svg{animation:spin 6s linear infinite reverse}
+.v-loop .ok{position:absolute;left:50%;top:50%;width:34px;height:34px;translate:-50% -50%;fill:none;stroke:var(--mint);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.v-dots{width:100%;max-width:300px;height:auto}.v-dots circle{fill:var(--ink);fill-opacity:.25}.v-dots .g3 circle{fill:var(--c1);fill-opacity:1}
+.card:hover .v-dots g{animation:clu 2.4s ease-in-out infinite}.card:hover .v-dots .g2{animation-delay:.4s}.card:hover .v-dots .g3{animation-delay:.8s}.card:hover .v-dots .g4{animation-delay:1.2s}.card:hover .v-dots .g5{animation-delay:1.6s}
+@keyframes clu{0%,100%{opacity:.45}40%{opacity:1}}
+.meth{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
+.meth>:nth-child(2){margin-top:56px}.meth>:nth-child(3){margin-top:20px}.meth>:nth-child(4){margin-top:80px}
+.mt{padding:24px;border-radius:28px;min-height:290px;display:flex;flex-direction:column;gap:16px}
+.mt .ic{width:48px;height:48px;padding:11px;border-radius:15px;background:var(--glass2);border:1px solid var(--edge);fill:none;stroke:var(--ink);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.mt h3{font-size:24px;line-height:1.12}.mt p{margin-top:auto}
+@media(max-width:1000px){.meth{grid-template-columns:repeat(2,minmax(0,1fr))}.meth>*{margin-top:0!important}.meth>:nth-child(even){margin-top:40px!important}}
+@media(max-width:600px){.meth{grid-template-columns:minmax(0,1fr)}.meth>:nth-child(even){margin-top:0!important}.mt{min-height:0}}
+.tz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding:clamp(26px,4vw,46px);border-radius:36px}
+.tz h2{font-size:clamp(34px,4vw,52px);font-weight:800;letter-spacing:-.035em;margin-bottom:10px}.tz p{max-width:56ch}
+@media(max-width:700px){.tz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="wrap hero">
+<div class="hgrid">
+<div>
+<p class="chip"><i class="dot"></i>Disponible en stage de fin d'études : 6 mois dès mars 2027</p>
+<h1 class="name" tabindex="-1"><span>Eméric</span><span>Soro</span></h1>
+<p class="lead">Étudiant en Master 2 MIAGE Data &amp; Business Intelligence à Rennes. Je construis des pipelines de données avec Talend, Snowflake et dbt, du fichier brut au tableau de bord.</p>
+<div class="cta"><a class="btn pri" href="#accueil" data-go="accueil" data-scroll="work">Voir les études de cas</a><button class="btn" type="button" data-scroll="contact">Me contacter</button></div>
+<p class="where mute">Basé à Rennes, mobile dans toute la France.</p>
+</div>
+<div class="mwrap">
+<div class="medal" id="medal" role="img" aria-label="Schéma animé : des fichiers sources traversent trois plaques de verre, bronze, silver puis gold. Les lignes invalides sont écartées vers une table de rejets, les autres arrivent dans un tableau de bord Power BI.">
+<canvas id="pcv" aria-hidden="true"></canvas>
+<div class="msrc glass" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8.5h16M4 14h16M10 8.5V21"/></svg>Fichiers CSV</div>
+<div class="pane p3" aria-hidden="true"><i class="fc"></i><svg viewBox="0 0 100 56" preserveAspectRatio="none"><polygon class="bd" points=".6,28 50,55.4 99.4,28 99.4,31.6 50,59 .6,31.6"/><polygon class="rim" points="50,.6 99.4,28 50,55.4 .6,28"/></svg></div>
+<div class="pane p2" aria-hidden="true"><i class="fc"></i><svg viewBox="0 0 100 56" preserveAspectRatio="none"><polygon class="bd" points=".6,28 50,55.4 99.4,28 99.4,31.6 50,59 .6,31.6"/><polygon class="rim" points="50,.6 99.4,28 50,55.4 .6,28"/></svg></div>
+<div class="pane p1" aria-hidden="true"><i class="fc"></i><svg viewBox="0 0 100 56" preserveAspectRatio="none"><polygon class="bd" points=".6,28 50,55.4 99.4,28 99.4,31.6 50,59 .6,31.6"/><polygon class="rim" points="50,.6 99.4,28 50,55.4 .6,28"/></svg></div>
+<div class="mbi glass" aria-hidden="true"><svg viewBox="0 0 44 30"><rect x="2" y="16" width="7" height="12" rx="1.5"/><rect x="13" y="9" width="7" height="19" rx="1.5"/><rect x="24" y="3" width="7" height="25" rx="1.5"/><rect x="35" y="12" width="7" height="16" rx="1.5"/></svg>Power BI</div>
+</div>
+<div class="legend">
+<p class="ml r m1"><b>Bronze</b>données brutes, chargées par Talend</p>
+<p class="ml l m2"><b>Silver</b>dédoublonnées et historisées avec dbt</p>
+<p class="ml r rj"><b>Rejets</b>lignes invalides mises de côté</p>
+<p class="ml l m3"><b>Gold</b>faits et dimensions pour Power BI</p>
+</div>
+</div>
+</div>
+</div>
+
+<section class="wrap sec" id="work" aria-labelledby="h-work">
+<div class="sh"><h2 id="h-work">Études de cas</h2><p>Pour chaque projet : le problème, l'architecture, ce qui a coincé et le résultat.</p></div>
+<div class="bento">
+<a class="card glass lift k-ecom" href="#ecommerce" data-go="ecommerce" style="--c1:#ffb08a;--c2:#ffd872">
+<div class="v-stack" aria-hidden="true"><div class="vs"><i class="d3"></i><i class="d2"></i><i class="d1"></i></div></div>
+<div><p class="tags"><span class="chip">Talend</span><span class="chip">Snowflake</span><span class="chip">dbt</span></p><h3>Entrepôt <span class="n">e-commerce</span> en architecture médaillon</h3><p class="mute">Bronze, silver et gold sur Snowflake, avec l'historique SCD2 des clients et des produits.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+<a class="card glass lift k-mid" href="#prets" data-go="prets" style="--c1:#ffd872;--c2:#84e2c4">
+<div class="v-num"><b>200 000</b><span>lignes lues par un seul sous-job Talend générique</span><i class="bar" aria-hidden="true"><i></i></i></div>
+<div><h3>Pipeline de gestion de prêts</h3><p class="mute">Des CSV de prêts jusqu'à une chaîne bronze, silver, gold orchestrée dans dbt Cloud.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+<a class="card glass lift k-mid" href="#warriors" data-go="warriors" style="--c1:#8ec9f2;--c2:#b9a7f5">
+<svg class="v-star" viewBox="0 0 220 110" aria-hidden="true"><path pathLength="1" d="M110 55L30 20"/><path pathLength="1" d="M110 55L190 20"/><path pathLength="1" d="M110 55L30 90"/><path pathLength="1" d="M110 55L190 90"/><circle class="cc" cx="110" cy="55" r="13"/><circle cx="30" cy="20" r="8"/><circle cx="190" cy="20" r="8"/><circle cx="30" cy="90" r="8"/><circle cx="190" cy="90" r="8"/></svg>
+<div><h3>Golden State Warriors en cube OLAP</h3><p class="mute">Entrepôt MySQL, cube SSAS et requêtes MDX sur les matchs de la franchise.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+<a class="card glass lift k-sm" href="#soutra" data-go="soutra" style="--c1:#84e2c4;--c2:#8ec9f2">
+<ul class="v-led" aria-hidden="true"><li>Comptes<svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg></li><li>Crédits<svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg></li><li>Échéanciers<svg viewBox="0 0 20 20"><path pathLength="1" d="M4 10.5l4 4 8-9"/></svg></li></ul>
+<div><h3>Soutra Finance</h3><p class="mute">Comptes, crédits et échéanciers d'une microfinance, en transactions ACID sous Oracle.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+<a class="card glass lift k-sm" href="#dataloop" data-go="dataloop" style="--c1:#f6a2c1;--c2:#ffb08a">
+<div class="v-loop" aria-hidden="true"><div class="orb"><i class="o1"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i><i class="o2"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg></i><i class="o3"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></i></div><svg class="ok" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg></div>
+<div><h3>DataLoop</h3><p class="mute">Annotation collaborative de données en 3 jours de hackathon, à la tête d'une équipe de 5.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+<a class="card glass lift k-sm" href="#flickr" data-go="flickr" style="--c1:#b9a7f5;--c2:#f6a2c1">
+<svg class="v-dots" viewBox="0 0 220 120" aria-hidden="true"><g class="g1"><circle cx="34" cy="30" r="3.4"/><circle cx="45" cy="27" r="3.4"/><circle cx="40" cy="40" r="3.4"/><circle cx="29" cy="43" r="3.4"/><circle cx="51" cy="37" r="3.4"/><circle cx="38" cy="20" r="3.4"/></g><g class="g2"><circle cx="104" cy="20" r="3.4"/><circle cx="116" cy="22" r="3.4"/><circle cx="110" cy="32" r="3.4"/><circle cx="122" cy="30" r="3.4"/><circle cx="99" cy="30" r="3.4"/></g><g class="g3"><circle cx="174" cy="34" r="3.4"/><circle cx="186" cy="36" r="3.4"/><circle cx="180" cy="48" r="3.4"/><circle cx="191" cy="47" r="3.4"/><circle cx="169" cy="45" r="3.4"/><circle cx="182" cy="25" r="3.4"/></g><g class="g4"><circle cx="62" cy="86" r="3.4"/><circle cx="76" cy="84" r="3.4"/><circle cx="70" cy="96" r="3.4"/><circle cx="84" cy="94" r="3.4"/><circle cx="57" cy="98" r="3.4"/></g><g class="g5"><circle cx="144" cy="86" r="3.4"/><circle cx="158" cy="88" r="3.4"/><circle cx="150" cy="100" r="3.4"/><circle cx="164" cy="98" r="3.4"/><circle cx="139" cy="97" r="3.4"/><circle cx="156" cy="77" r="3.4"/></g></svg>
+<div><h3>Ce que les tags Flickr disent de Rennes</h3><p class="mute">434 itemsets fermés extraits sous KNIME, cluster par cluster.</p><span class="more">Lire l'étude de cas</span></div>
+</a>
+</div>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-me">
+<div class="sh"><h2 id="h-me">Ma façon de travailler</h2></div>
+<div class="meth">
+<article class="mt glass"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 3.5v5h5"/></svg><h3>Je refais la démo depuis zéro avant de la présenter.</h3><p class="mute">La démo complète du pipeline de prêts a été refaite depuis zéro pour la soutenance du 2 décembre 2026.</p></article>
+<article class="mt glass"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><h3>Je documente le réglage de chaque étape.</h3><p class="mute">Le rapport de mon workflow KNIME reprend les paramètres de chaque node.</p></article>
+<article class="mt glass"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.2-8h11.6L20 13"/><path d="M4 13v6h16v-6h-5a3 3 0 0 1-6 0z"/></svg><h3>Je garde une trace des lignes rejetées.</h3><p class="mute">Mes deux pipelines Snowflake isolent les lignes invalides dans des tables de rejet.</p></article>
+<article class="mt glass"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4"/></svg><h3>Je préfère une correction ciblée à une réécriture.</h3><p class="mute">Dans l'entrepôt <span class="n">e-commerce</span>, un seul <code>upper(postal_code)</code> dans le staging a réparé <code>DIM_CUSTOMER</code>.</p></article>
+</div>
+</section>
+
+<section class="wrap sec" aria-labelledby="h-lab">
+<div class="tz glass lift"><div><h2 id="h-lab">Au labo</h2><p>Un cluster Hadoop sur Google Cloud, Spark SQL, PyTorch, Odoo 19, une alerte CROUS sur GitHub Actions, de la veille et des pitchs en anglais.</p></div><a class="btn pri" href="#labo" data-go="labo">Ouvrir le labo</a></div>
+</section>
+</section>
+
+<style>
+.cs{padding-top:96px}
+.back{margin-top:4px}
+.cs-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:30px 60px;align-items:center;margin-top:34px}
+.cs-hero h1{font-size:clamp(36px,6vw,88px);font-weight:800;letter-spacing:-.045em;line-height:.94}
+.cs-hero .lead{margin-top:24px;font-size:21px;line-height:1.45;max-width:40ch}
+.spec{padding:24px 26px;border-radius:36px;rotate:-1deg}
+.spec dl{margin:0;display:grid;gap:12px}.spec dt{font-size:14px;font-weight:600;color:var(--mute)}.spec dd{margin:1px 0 0;font-weight:500}
+.figs{display:flex;flex-wrap:wrap;gap:16px 40px;margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+.figs b{display:block;font:800 clamp(34px,3.6vw,48px)/1 Syne,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.figs span{display:block;font-size:14px;color:var(--mute);max-width:20ch;margin-top:6px}
+.blk{padding-top:100px}
+.blk>h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em;margin-bottom:30px}
+.prose{font-size:21px;line-height:1.55;max-width:58ch}
+.flow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:42px;align-items:start}
+.fn{position:relative;border-radius:20px}
+.fh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:14px 16px;border-radius:19px 19px 0 0;border-bottom:1px solid var(--edge);font:700 19px/1.2 Syne,sans-serif}
+.fh small{font:500 14px 'Instrument Sans',sans-serif;opacity:.75}
+.fn ul{list-style:none;margin:0;padding:12px 16px 16px;display:grid;gap:8px;font-size:14px}
+.fn.br .fh{background:linear-gradient(135deg,rgba(255,220,198,.92),rgba(224,135,90,.6));color:#141a2e}
+.fn.si .fh{background:linear-gradient(135deg,rgba(255,255,255,.94),rgba(169,195,224,.65));color:#141a2e}
+.fn.go .fh{background:linear-gradient(135deg,rgba(255,240,184,.95),rgba(242,190,61,.65));color:#141a2e}
+.fn+.fn::before{content:"";position:absolute;top:26px;left:-43px;width:44px;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px);opacity:.4}
+.flow.in .fn+.fn::before{animation:march .9s linear infinite}
+@keyframes march{to{background-position:12px 0}}@keyframes march2{to{background-position:0 12px}}
+@media(max-width:880px){.flow{grid-auto-flow:row;gap:36px}.fn+.fn::before{left:36px;top:-37px;width:2px;height:38px;background:repeating-linear-gradient(180deg,var(--ink) 0 6px,transparent 6px 12px)}.flow.in .fn+.fn::before{animation-name:march2}}
+.knime li{padding:7px 11px;border-radius:12px;background:var(--glass2);border:1px solid var(--edge);font-weight:500}
+.knime.in li{animation:kn 8.6s infinite;animation-delay:calc(var(--i)*.48s)}
+@keyframes kn{0%,7%,100%{box-shadow:0 0 0 0 transparent}3.5%{box-shadow:0 0 0 3px color-mix(in oklab,var(--a1) 70%,transparent),0 0 26px color-mix(in oklab,var(--a1) 60%,transparent)}}
+.track{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 76px;align-items:start;counter-reset:st}
+.track::before{content:"";position:absolute;left:50%;top:8px;bottom:8px;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(var(--a1),var(--a2),var(--a3))}
+.track li{position:relative;padding:22px 24px;border-radius:22px;counter-increment:st}
+.track li:nth-child(even){margin-top:84px}
+.track li::before{content:counter(st);position:absolute;top:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 'Instrument Sans',sans-serif;background:var(--bg);border:2px solid color-mix(in oklab,var(--a1) 75%,var(--ink) 25%)}
+.track li:nth-child(odd)::before{right:-57px}.track li:nth-child(even)::before{left:-57px}
+.track h3{font-size:24px;margin-bottom:6px}
+@media(max-width:780px){.track{grid-template-columns:minmax(0,1fr);gap:16px;padding-left:46px}.track::before{left:18px}.track li:nth-child(even){margin-top:0}.track li::before{left:-46px!important;right:auto!important}}
+.bugs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:start}
+.bug{padding:20px 22px 24px;border-radius:22px}
+.bug .err{display:block;margin-bottom:16px;padding:10px 14px;border-radius:12px;background:light-dark(#1b2136,rgba(0,0,0,.42));color:#ffc1d0}
+.bug h3{font-size:21px;margin-bottom:8px}
+.bugs>:nth-child(2){margin-top:30px}
+.res{margin-top:100px;padding:clamp(26px,4vw,52px);border-radius:36px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 48px;align-items:baseline;position:relative;overflow:hidden;isolation:isolate}
+.res::before{content:"";position:absolute;z-index:-1;right:-12%;bottom:-80%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--a1),transparent 65%);opacity:.75}
+.res h2{font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.035em}.res p{font-size:21px;line-height:1.5}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.pn a{padding:22px 26px;text-decoration:none;display:flex;flex-direction:column;gap:6px;transition:background .3s}
+.pn a:hover{background:var(--glass2)}.pn a:last-child{align-items:flex-end;text-align:right}
+.pn b{font:700 24px/1.15 Syne,sans-serif}
+.star2{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"a . l" ". f ." "t . y";gap:56px 16px;padding:34px;max-width:820px;margin:0 auto;border-radius:36px}
+.star2 svg{position:absolute;inset:34px;width:calc(100% - 68px);height:calc(100% - 68px)}
+.star2 path{fill:none;stroke:var(--ink);stroke-opacity:.45;stroke-width:.45}
+@media (prefers-reduced-motion:no-preference){.js .star2 path{stroke-dasharray:1;stroke-dashoffset:1}.js .star2.in path{animation:draw2 1.3s .15s cubic-bezier(.2,.7,.2,1) forwards}}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.star2 span,.star2 b{position:relative;padding:12px 10px;border-radius:16px;text-align:center;font:500 14px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.star2 span{background:var(--glass2);border:1px solid var(--edge)}
+.star2 b{grid-area:f;background:linear-gradient(135deg,#fff0b8,#f2be3d);color:#141a2e;font-weight:600}
+.star2 .a{grid-area:a}.star2 .l{grid-area:l}.star2 .t{grid-area:t}.star2 .y{grid-area:y}
+.loop{position:relative;max-width:640px;aspect-ratio:1;margin:0 auto}
+.loop .ring{position:absolute;inset:12%;border-radius:50%;border:2px dashed color-mix(in oklab,var(--ink) 28%,transparent)}
+.loop .spin{position:absolute;inset:12%}.loop.in .spin{animation:spin 9s linear infinite}
+.loop .spin i{position:absolute;left:50%;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle,#fff,var(--a1));box-shadow:0 0 22px var(--a1)}
+.ln{position:absolute;translate:-50% -50%;width:max-content;max-width:210px;padding:12px 16px;border-radius:18px;text-align:center}
+.ln b{display:block;font:700 19px/1.2 Syne,sans-serif}.ln span{display:block;font-size:14px;color:var(--mute);margin-top:2px}
+.n1{left:50%;top:12%}.n2{left:86%;top:38.3%}.n3{left:72.3%;top:80.7%}.n4{left:27.7%;top:80.7%}.n5{left:14%;top:38.3%}
+.core{position:absolute;left:50%;top:50%;translate:-50% -50%;font:800 clamp(30px,4.4vw,52px)/1 Syne,sans-serif;letter-spacing:-.04em}
+@media(max-width:940px){.cs-hero{grid-template-columns:minmax(0,1fr)}.spec{rotate:0deg}}
+@media(max-width:780px){.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.loop{aspect-ratio:auto;display:grid;gap:12px}.loop .ring,.loop .spin{display:none}.ln{position:static;translate:none;max-width:none;width:auto;text-align:left}.core{position:static;translate:none;margin-bottom:6px}}
+@media(max-width:600px){.pn{grid-template-columns:minmax(0,1fr)}.pn a:last-child{align-items:flex-start;text-align:left}.bugs>:nth-child(2){margin-top:0}}
+@media(max-width:520px){.star2{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"a l" "f f" "t y";gap:40px 12px;padding:22px}.star2 svg{inset:22px;width:calc(100% - 44px);height:calc(100% - 44px)}}
+</style>
+
+<section class="view cs" data-view="ecommerce" data-title="Entrepôt e-commerce" data-pal="#ffb08a,#f6a2c1,#ffd872" aria-label="Étude de cas : entrepôt e-commerce" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">Entrepôt e-commerce</h1><p class="lead">Une architecture médaillon sur Snowflake, avec Talend et dbt : des tables sources brutes jusqu'à un schéma en étoile historisé.</p><div class="figs"><p><b>3</b><span>couches dans Snowflake</span></p><p><b>2</b><span>snapshots SCD2</span></p><p><b>17 294</b><span>lignes dans DIM_CUSTOMER</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Projet académique, cours d'entrepôt de données, M2 MIAGE</dd></div><div><dt>Période</dt><dd>Septembre à octobre 2026</dd></div><div><dt>Mon rôle</dt><dd>Modèles dbt et table de faits</dd></div><div><dt>Outils</dt><dd>Talend, Snowflake, dbt, SQL, GitLab</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">Les données d'une plateforme <span class="n">e-commerce</span> arrivent avec des doublons et des lignes invalides. Il faut en tirer une table de faits des ventes, analysable par client, par produit et par date, sans perdre l'historique des changements sur les clients et les produits.</p></section>
+<section class="blk"><h2>L'architecture</h2>
+<div class="flow" data-anim>
+<div class="fn glass"><p class="fh">Sources</p><ul><li>Tables de la plateforme</li></ul></div>
+<div class="fn glass br"><p class="fh">Bronze<small>via Talend</small></p><ul><li>Tables sources</li><li>Vues STG dédoublonnées</li><li><code>STG_*_<wbr>REJECTED</code></li></ul></div>
+<div class="fn glass si"><p class="fh">Silver<small>via dbt</small></p><ul><li>Dimensions et <code>FACT_SALE</code></li><li><code>SNAP_<wbr>CUSTOMER</code></li><li><code>SNAP_<wbr>PRODUCT</code></li><li>Tables rejetées</li></ul></div>
+<div class="fn glass go"><p class="fh">Gold<small>via dbt</small></p><ul><li><code>FACT_SALE</code></li><li><code>DIM_<wbr>CUSTOMER</code></li><li><code>DIM_<wbr>PRODUCT</code></li><li><code>DIM_<wbr>CALENDAR</code></li></ul></div>
+</div></section>
+<section class="blk"><h2>Ce que j'ai construit</h2>
+<ol class="track">
+<li class="glass"><h3>Charger</h3><p>Talend charge les tables sources dans la couche bronze de la base ICOMMERCE.</p></li>
+<li class="glass"><h3>Dédoublonner et isoler</h3><p>Des vues STG dédoublonnent les sources. Les lignes invalides partent dans des tables de rejet.</p></li>
+<li class="glass"><h3>Historiser</h3><p>Les snapshots dbt gardent chaque version d'un client ou d'un produit, avec ses dates <code>valid_from</code> et <code>valid_to</code>.</p></li>
+<li class="glass"><h3>Modéliser</h3><p>La couche gold expose <code>FACT_SALE</code> et trois dimensions : client, produit et calendrier.</p></li>
+</ol></section>
+<section class="blk"><h2>Ce qui a coincé</h2>
+<div class="bugs">
+<article class="bug glass"><code class="err">id_dim_customer IS NULL</code><h3>Des clés vides dans la table de faits</h3><p class="mute">Dans <code>FACT_SALE</code>, <code>id_dim_customer</code> et <code>id_dim_product</code> restaient à NULL. Diagnostic : des écarts de casse sur <code>customer_id</code> et <code>cd_product</code> entre <code>stg_sale</code>, <code>stg_detail_sale</code> et les dimensions, et des jointures sur les périodes de validité des snapshots.</p></article>
+<article class="bug glass"><code class="err">upper(postal_code)</code><h3>Une dimension client à reprendre</h3><p class="mute"><code>DIM_CUSTOMER</code> a été corrigée en normalisant le code postal en majuscules dans <code>stg_customer</code>.</p></article>
+<article class="bug glass"><code class="err">dbt.exe</code><h3>dbt bloqué par Windows</h3><p class="mute">Une stratégie de contrôle d'application Windows empêchait <code>dbt.exe</code> de s'exécuter dans l'environnement virtuel <code>dbt-env</code>.</p></article>
+</div></section>
+<div class="res glass lift"><h2>Résultat</h2><p>Du chargement Talend jusqu'au schéma en étoile historisé, la base ICOMMERCE est prête pour l'analyse des ventes.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#flickr" data-go="flickr"><span class="mute">Précédent</span><b>Tags Flickr de Rennes</b></a><a class="glass" href="#prets" data-go="prets"><span class="mute">Suivant</span><b>Pipeline de prêts</b></a></nav>
+</div>
+</section>
+
+<section class="view cs" data-view="prets" data-title="Pipeline de prêts" data-pal="#ffd872,#84e2c4,#8ec9f2" aria-label="Étude de cas : pipeline de gestion de prêts" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">Pipeline de prêts</h1><p class="lead">De Talend à dbt Cloud : des fichiers CSV jusqu'à une chaîne bronze, silver, gold orchestrée, démontrée en direct.</p><div class="figs"><p><b>200 000</b><span>lignes lues par le sous-job générique</span></p><p><b>8</b><span>tables validées en staging</span></p><p><b>10</b><span>minutes de démo, refaite depuis zéro</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Projet académique, cours d'entrepôt de données, M2 MIAGE</dd></div><div><dt>Soutenance</dt><dd>2 décembre 2026</dd></div><div><dt>Mon rôle</dt><dd>Réalisation de bout en bout : Talend, dbt et démo</dd></div><div><dt>Outils</dt><dd>Talend Open Studio 8, Snowflake, dbt, dbt Cloud, Power BI</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">Les données d'une activité de prêts arrivent en fichiers CSV stockés dans Google Drive : emprunteurs et types d'emprunteur, prêts, remboursements, modes et périodicités de remboursement. Il faut les charger dans Snowflake, les fiabiliser, puis les exploiter dans Power BI.</p></section>
+<section class="blk"><h2>L'architecture</h2>
+<div class="flow" data-anim>
+<div class="fn glass"><p class="fh">Sources</p><ul><li>CSV dans Google Drive</li></ul></div>
+<div class="fn glass br"><p class="fh">Bronze<small>via Talend</small></p><ul><li><code>TB_<wbr>EMPRUNTEUR</code></li><li><code>TB_TYPE_<wbr>EMPRUNTEUR</code></li><li><code>TB_PRET</code></li><li><code>TB_<wbr>REMBOURSEMENT</code></li><li><code>TB_MODE_<wbr>REMBOURSEMENT</code></li><li><code>TB_PERIODICITE_<wbr>REMBOURSEMENT</code></li></ul></div>
+<div class="fn glass si"><p class="fh">Silver<small>via dbt</small></p><ul><li><code>_stg_&lt;table&gt;_<wbr>deduplicated</code></li><li><code>stg_&lt;table&gt;</code></li><li><code>stg_&lt;table&gt;_<wbr>rejected</code></li><li>Seed <code>file_zone_<wbr>geographique</code></li></ul></div>
+<div class="fn glass go"><p class="fh">Gold<small>via dbt</small></p><ul><li>Modèles gold</li><li>Tests unitaires dbt</li></ul></div>
+<div class="fn glass"><p class="fh">Pilotage</p><ul><li>Jobs dbt Cloud</li><li>Power BI, en cours</li></ul></div>
+</div></section>
+<section class="blk"><h2>Ce que j'ai construit</h2>
+<ol class="track">
+<li class="glass"><h3>Un sous-job générique</h3><p><code>J_read_file_generic</code> sert de base aux jobs de lecture et de chargement, un par table source.</p></li>
+<li class="glass"><h3>Un job maître</h3><p><code>J_MASTER_BRONZE</code> enchaîne les chargements avec des <code>tRunJob</code> et se lance depuis un script <code>.bat</code>.</p></li>
+<li class="glass"><h3>Trois modèles par table</h3><p>Dans la couche silver, chaque table passe par un modèle de dédoublonnage, un modèle de staging et un modèle de rejets.</p></li>
+<li class="glass"><h3>Une macro contre les faux vides</h3><p><code>null_if_placeholder</code> transforme les valeurs Null, N/A, tiret ou vides en vrai NULL.</p></li>
+<li class="glass"><h3>Des règles de rejet écrites</h3><p>Un emprunteur sans identifiant, nom, type ou statut, ou avec un identifiant en double, part en rejet. Une civilité, un email ou un code postal absent reste à NULL.</p></li>
+<li class="glass"><h3>Un référentiel géographique</h3><p>Le seed ajoute la région, le département et le code postal, à partir d'un fichier au séparateur <code>|</code>.</p></li>
+<li class="glass"><h3>Tester et orchestrer</h3><p>Tests unitaires dbt, puis connexion du projet à dbt Cloud pour orchestrer les jobs.</p></li>
+</ol></section>
+<section class="blk"><h2>Ce qui a coincé</h2>
+<div class="bugs">
+<article class="bug glass"><code class="err">OutOfMemoryError: Java heap space</code><h3>Mémoire saturée</h3><p class="mute">Le job <code>JReadAndLoadTB_<wbr>REMBOURSEMENT</code> a dépassé la mémoire Java allouée à Talend.</p></article>
+<article class="bug glass"><h3>Un job qui n'écrivait rien</h3><p class="mute">Un job Talend s'exécutait sans charger aucune ligne dans Snowflake.</p></article>
+<article class="bug glass"><code class="err">Table TB_TYPE_EMPRUNTEUR introuvable</code><h3>Une table absente le jour J</h3><p class="mute">L'erreur est apparue le 2 décembre, jour de la soutenance.</p></article>
+</div></section>
+<div class="res glass lift"><h2>Résultat</h2><p>La chaîne bronze, silver, gold tourne de bout en bout, orchestrée dans dbt Cloud. Les tableaux de bord Power BI sur la couche gold sont en cours.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#ecommerce" data-go="ecommerce"><span class="mute">Précédent</span><b>Entrepôt e-commerce</b></a><a class="glass" href="#warriors" data-go="warriors"><span class="mute">Suivant</span><b>Golden State Warriors</b></a></nav>
+</div>
+</section>
+
+<section class="view cs" data-view="warriors" data-title="Golden State Warriors" data-pal="#8ec9f2,#b9a7f5,#ffd872" aria-label="Étude de cas : cube OLAP des Golden State Warriors" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">Warriors en cube OLAP</h1><p class="lead">Un entrepôt MySQL, un cube SSAS et des tableaux de bord Power BI pour analyser les matchs des Golden State Warriors.</p><div class="figs"><p><b>4</b><span>dimensions autour de fait_match</span></p><p><b>5</b><span>requêtes MDX</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Projet BI</dd></div><div><dt>Outils</dt><dd>MySQL, DataGrip, SQL Server 2022, SSAS Multidimensional, MDX, Power BI, Excel</dd></div><div><dt>Livrables</dt><dd>Cube OLAP, tableaux de bord, régression Excel, rapport Word</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">Des fichiers CSV de matchs de la franchise, à transformer en entrepôt de données puis en cube interrogeable par adversaire, lieu, période et type de match.</p></section>
+<section class="blk"><h2>Le schéma en étoile</h2>
+<div class="star2 glass" data-anim role="img" aria-label="Schéma en étoile : la table de faits fait_match reliée à dim_adversaire, dim_lieu, dim_temps et dim_type_match"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M50 50L17 10"/><path pathLength="1" d="M50 50L83 10"/><path pathLength="1" d="M50 50L17 90"/><path pathLength="1" d="M50 50L83 90"/></svg><span class="a">dim_adversaire</span><span class="l">dim_lieu</span><b>fait_match</b><span class="t">dim_temps</span><span class="y">dim_type_match</span></div>
+</section>
+<section class="blk"><h2>Ce que j'ai construit</h2>
+<ol class="track">
+<li class="glass"><h3>Préparer</h3><p>Imports CSV, formules Excel au séparateur point-virgule, dédoublonnage et gestion des contraintes de clés étrangères dans MySQL.</p></li>
+<li class="glass"><h3>Modéliser</h3><p>Schéma en étoile dans la base <code>entrepot_gsw</code>, travaillée dans DataGrip.</p></li>
+<li class="glass"><h3>Construire le cube</h3><p>Cube SSAS Multidimensional sur SQL Server 2022.</p></li>
+<li class="glass"><h3>Interroger et restituer</h3><p>Des requêtes MDX, des tableaux de bord Power BI, une régression avec l'Analysis ToolPak d'Excel et un rapport Word généré par programme.</p></li>
+</ol></section>
+<section class="blk"><h2>Ce qui a coincé</h2>
+<div class="bugs"><article class="bug glass"><code class="err">BIT / UnsignedInt</code><h3>Un dépassement de type dans SSAS</h3><p class="mute">Un dépassement lié aux types BIT et UnsignedInt dans SSAS, corrigé.</p></article></div></section>
+<div class="res glass lift"><h2>Résultat</h2><p>Une chaîne BI de bout en bout, du fichier CSV au cube OLAP et aux tableaux de bord.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#prets" data-go="prets"><span class="mute">Précédent</span><b>Pipeline de prêts</b></a><a class="glass" href="#soutra" data-go="soutra"><span class="mute">Suivant</span><b>Soutra Finance</b></a></nav>
+</div>
+</section>
+
+<section class="view cs" data-view="soutra" data-title="Soutra Finance" data-pal="#84e2c4,#8ec9f2,#b9a7f5" aria-label="Étude de cas : Soutra Finance" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">Soutra Finance</h1><p class="lead">Une application de microfinance : comptes, crédits et échéanciers côté opérations, portefeuille de prêts côté direction.</p><div class="figs"><p><b>2</b><span>portails : back-office et client</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Projet académique en équipe</dd></div><div><dt>Période</dt><dd>Mai à juillet 2026</dd></div><div><dt>Mon rôle</dt><dd>Backend, base Oracle, déploiement et tableaux de bord</dd></div><div><dt>Outils</dt><dd>Java, Spring Boot, Oracle XE, PL/SQL, Docker, Flyway, JWT, Power BI, DBeaver</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">Une institution de microfinance gère des comptes, des crédits et leurs échéanciers. Une opération financière ne doit jamais s'arrêter à moitié, et la direction financière doit suivre son portefeuille de prêts.</p></section>
+<section class="blk"><h2>L'architecture</h2>
+<div class="flow" data-anim>
+<div class="fn glass"><p class="fh">Portails</p><ul><li>Back-office</li><li>Portail client</li></ul></div>
+<div class="fn glass"><p class="fh">API<small>Spring Boot</small></p><ul><li>Authentification JWT</li><li>Menu filtré par rôle</li><li>Comptes, crédits, échéanciers</li></ul></div>
+<div class="fn glass"><p class="fh">Base<small>Oracle XE</small></p><ul><li>Conteneur Docker</li><li>Migrations Flyway</li><li>PL/SQL</li><li>Transactions ACID</li></ul></div>
+<div class="fn glass"><p class="fh">Pilotage<small>Power BI</small></p><ul><li>Portefeuille de prêts</li><li>KPI de la direction financière</li></ul></div>
+</div></section>
+<section class="blk"><h2>Ce que j'ai construit</h2>
+<ol class="track">
+<li class="glass"><h3>Le backend</h3><p>Architecture Spring Boot et serveur d'application pour les opérations sur les comptes, les crédits et les échéanciers.</p></li>
+<li class="glass"><h3>L'intégrité</h3><p>Transactions ACID sous Oracle pour sécuriser les flux financiers, et corrections d'erreurs d'exécution PL/SQL.</p></li>
+<li class="glass"><h3>Une base partagée</h3><p>Oracle XE dans Docker, migrations Flyway, export DDL et diagramme entité-association pour les coéquipiers.</p></li>
+<li class="glass"><h3>La sécurité</h3><p>API protégée par JWT et menu latéral filtré selon le rôle de l'utilisateur.</p></li>
+<li class="glass"><h3>Le déploiement</h3><p>Application installée sur plusieurs postes du réseau local, avec des IP statiques et des URLs de base corrigées dans le fichier <code>.env</code>.</p></li>
+<li class="glass"><h3>Le pilotage</h3><p>Tableaux de bord Power BI pour suivre le portefeuille de prêts et les KPI de la direction financière.</p></li>
+</ol></section>
+<div class="res glass lift"><h2>Résultat</h2><p>Une application qui couvre les opérations de microfinance et leur pilotage, déployée sur le réseau local de l'équipe.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#warriors" data-go="warriors"><span class="mute">Précédent</span><b>Golden State Warriors</b></a><a class="glass" href="#dataloop" data-go="dataloop"><span class="mute">Suivant</span><b>DataLoop</b></a></nav>
+</div>
+</section>
+
+<section class="view cs" data-view="dataloop" data-title="DataLoop" data-pal="#f6a2c1,#ffb08a,#b9a7f5" aria-label="Étude de cas : DataLoop" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">DataLoop</h1><p class="lead">Une plateforme d'annotation collaborative pour constituer des jeux de données dans les langues locales de Côte d'Ivoire.</p><div class="figs"><p><b>3</b><span>jours de hackathon</span></p><p><b>5</b><span>personnes dans l'équipe</span></p><p><b>3</b><span>formats : texte, image, audio</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Hackathon Data &amp; IA, en bootcamp</dd></div><div><dt>Dates</dt><dd>Du 22 au 24 avril 2026</dd></div><div><dt>Mon rôle</dt><dd>Chef de projet et développeur de l'API d'ingestion</dd></div><div><dt>Outils</dt><dd>Flutter, Java, Spring Boot, MySQL, API REST</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">L'idée : faire contribuer des locuteurs du dioula, du baoulé ou du nouchi pour constituer des jeux de données d'entraînement, dans l'esprit d'une IA souveraine.</p></section>
+<section class="blk"><h2>La boucle</h2>
+<div class="loop" data-anim role="img" aria-label="Boucle DataLoop : contributeurs, ingestion, annotation, consensus, jeux de données, puis retour aux contributeurs">
+<div class="ring"></div><div class="spin"><i></i></div>
+<p class="core">DataLoop</p>
+<p class="ln glass n1"><b>Contributeurs</b><span>application Flutter</span></p>
+<p class="ln glass n2"><b>Ingestion</b><span>API REST : texte, image, audio</span></p>
+<p class="ln glass n3"><b>Annotation</b><span>collaborative</span></p>
+<p class="ln glass n4"><b>Consensus</b><span>filtre du bruit</span></p>
+<p class="ln glass n5"><b>Jeux de données</b><span>labellisés et fiabilisés</span></p>
+</div></section>
+<section class="blk"><h2>Ce que j'ai fait</h2>
+<ol class="track">
+<li class="glass"><h3>Piloter</h3><p>Pilotage de l'équipe projet pendant tout le hackathon.</p></li>
+<li class="glass"><h3>Ingérer</h3><p>Développement de l'API REST qui centralise les annotations multi-formats.</p></li>
+<li class="glass"><h3>Valider</h3><p>Validation par consensus entre contributeurs pour filtrer le bruit et fiabiliser les données labellisées.</p></li>
+<li class="glass"><h3>Trancher</h3><p>Choix produit : vendre des jeux de données fiables plutôt que créer notre propre IA, avec la qualité de la base comme priorité.</p></li>
+</ol></section>
+<div class="res glass lift"><h2>Résultat</h2><p>Un prototype (MVP) livré à la fin du hackathon.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#soutra" data-go="soutra"><span class="mute">Précédent</span><b>Soutra Finance</b></a><a class="glass" href="#flickr" data-go="flickr"><span class="mute">Suivant</span><b>Tags Flickr de Rennes</b></a></nav>
+</div>
+</section>
+
+<section class="view cs" data-view="flickr" data-title="Tags Flickr de Rennes" data-pal="#b9a7f5,#f6a2c1,#8ec9f2" aria-label="Étude de cas : text mining sur les tags Flickr de Rennes" hidden>
+<div class="wrap">
+<a class="chip back" href="#accueil" data-go="accueil" data-scroll="work">Toutes les études de cas</a>
+<header class="cs-hero">
+<div><h1 tabindex="-1">Les tags Flickr de Rennes</h1><p class="lead">Du texte brut aux itemsets fermés sous KNIME : décrire des zones de la ville à partir des mots que les photographes y associent.</p><div class="figs"><p><b>2 635</b><span>photos environ</span></p><p><b>35</b><span>clusters environ</span></p><p><b>434</b><span>itemsets retenus</span></p></div></div>
+<div class="spec glass lift"><dl><div><dt>Cadre</dt><dd>Mini-projet de fouille de données, M2 MIAGE</dd></div><div><dt>Données</dt><dd>Tags, titre et cluster de chaque photo</dd></div><div><dt>Outils</dt><dd>KNIME 5.12, extension Itemset Mining</dd></div></dl></div>
+</header>
+<section class="blk"><h2>Le point de départ</h2><p class="prose">Des photos Flickr de Rennes, déjà regroupées en clusters géographiques. Il reste à dire ce qui caractérise chaque cluster, à partir des tags et des titres.</p></section>
+<section class="blk"><h2>Le workflow KNIME</h2>
+<div class="flow knime" data-anim>
+<div class="fn glass"><p class="fh">Préparer</p><ul><li style="--i:0">Row Filter</li><li style="--i:1">Column Filter</li><li style="--i:2">Column Merger</li><li style="--i:3">Strings to Document</li></ul></div>
+<div class="fn glass"><p class="fh">Nettoyer</p><ul><li style="--i:4">Punctuation Erasure</li><li style="--i:5">N Chars Filter (3)</li><li style="--i:6">Number Filter</li><li style="--i:7">Case Converter</li><li style="--i:8">Stop Word Filter (français)</li><li style="--i:9">Snowball Stemmer (français)</li></ul></div>
+<div class="fn glass"><p class="fh">Représenter</p><ul><li style="--i:10">Bag of Words Creator</li><li style="--i:11">Document Vector</li><li style="--i:12">Category to Class</li><li style="--i:13">Create Bit Vector</li></ul></div>
+<div class="fn glass"><p class="fh">Fouiller</p><ul><li style="--i:14">Group Loop Start</li><li style="--i:15">Item Set Finder (Borgelt, itemsets fermés, support <span class="n">10 %</span>)</li><li style="--i:16">Loop End</li></ul></div>
+</div></section>
+<section class="blk"><h2>Ce que j'ai construit</h2>
+<ol class="track">
+<li class="glass"><h3>Fusionner</h3><p>Les tags et le titre de chaque photo sont fusionnés dans une colonne <code>tags_title</code>, puis convertis en documents.</p></li>
+<li class="glass"><h3>Nettoyer</h3><p>Ponctuation, nombres et mots de moins de 3 caractères supprimés, casse unifiée, mots vides français retirés, racinisation Snowball.</p></li>
+<li class="glass"><h3>Représenter</h3><p>Sac de mots, vecteurs de documents, puis vecteurs binaires pour la fouille.</p></li>
+<li class="glass"><h3>Fouiller par cluster</h3><p>Une boucle par cluster lance Item Set Finder en mode fermé, avec un support minimum de <span class="n">10 %</span>.</p></li>
+<li class="glass"><h3>Filtrer</h3><p>Seuls les itemsets avec un support d'au moins 5 sont gardés.</p></li>
+<li class="glass"><h3>Documenter</h3><p>Un rapport détaille le paramétrage de chaque node, à partir de <code>workflow.knime</code> et des fichiers <code>settings.xml</code>.</p></li>
+</ol></section>
+<div class="res glass lift"><h2>Résultat</h2><p>Chaque zone de Rennes décrite par ses combinaisons de mots fréquentes, cluster par cluster.</p></div>
+<nav class="pn" aria-label="Autres études de cas"><a class="glass" href="#dataloop" data-go="dataloop"><span class="mute">Précédent</span><b>DataLoop</b></a><a class="glass" href="#ecommerce" data-go="ecommerce"><span class="mute">Suivant</span><b>Entrepôt e-commerce</b></a></nav>
+</div>
+</section>
+
+<style>
+.pg{padding-top:96px}
+.pg-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:22px 60px;margin:34px 0 54px}
+.pg-h h1{grid-column:1/-1;font-size:clamp(56px,9vw,132px);font-weight:800;letter-spacing:-.055em;line-height:.86}
+.pg-h p{grid-column:2;font-size:21px;line-height:1.45}
+@media(max-width:900px){.pg-h{grid-template-columns:minmax(0,1fr)}.pg-h p{grid-column:1}}
+.lab{columns:3 290px;column-gap:20px}
+.lt{break-inside:avoid;margin:0 0 20px;padding:22px 22px 24px;border-radius:22px}
+.lt:nth-child(3n+1){border-radius:32px}
+.cat{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute)}
+.cat i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lt h3{font-size:24px;margin:10px 0 8px}
+.st{display:inline-block;margin-top:12px;font-size:14px;font-weight:600;padding:3px 11px;border-radius:999px;background:color-mix(in oklab,#ffd872 70%,transparent);color:#141a2e}
+.rail{list-style:none;margin:0;padding:44px 0 0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.rail::before{content:"";position:absolute;top:16px;left:0;right:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3))}
+.rail>li{position:relative;padding:22px 22px 24px;border-radius:24px}
+.rail>li::before{content:"";position:absolute;top:-36px;left:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid color-mix(in oklab,var(--a2) 70%,var(--ink) 30%)}
+.rail .now{background:var(--glass2);border-radius:32px}
+.yr{font:800 26px/1.1 Syne,sans-serif;letter-spacing:-.02em}
+.rail h3{font-size:21px;margin:10px 0 8px}
+.rail ul{margin:10px 0 0;padding-left:18px;font-size:14px;list-style:disc}.rail ul li{margin:4px 0}
+@media(max-width:980px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.rail::before,.rail>li::before{display:none}}
+@media(max-width:600px){.rail{grid-template-columns:minmax(0,1fr);padding:0 0 0 28px}.rail::before{display:block;top:0;bottom:0;left:6px;right:auto;width:2px;height:auto;background:linear-gradient(var(--a1),var(--a2),var(--a3))}.rail>li::before{display:block;top:26px;left:-29px}}
+.kit{columns:3 300px;column-gap:20px}
+.kb{break-inside:avoid;margin:0 0 20px;padding:22px;border-radius:24px}
+.kb:nth-child(4n+2){border-radius:34px}
+.kb h3{font-size:21px;margin-bottom:12px}
+.kb .chips{display:flex;flex-wrap:wrap;gap:6px}
+.kb .seen{margin-top:14px;font-size:14px;color:var(--mute)}.kb .seen a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+.duo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.duo>*{padding:26px;border-radius:32px}.duo h3{font-size:24px;margin-bottom:10px}.duo p+p{margin-top:6px}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="view pg" data-view="labo" data-title="Labo" data-pal="#84e2c4,#b9a7f5,#ffb08a" aria-label="Labo" hidden>
+<div class="wrap">
+<header class="pg-h"><h1 tabindex="-1">Labo</h1><p>Hadoop sur Google Cloud, Spark, PyTorch, Odoo, GitHub Actions et des exercices de modélisation : les travaux plus courts, hors études de cas.</p></header>
+<div class="lab">
+<article class="lt glass" style="--c:#8ec9f2"><p class="cat"><i></i>Big Data</p><h3>Cluster Hadoop sur Google Cloud</h3><p>En équipe de 3, un cluster multi-machines avec HDFS, YARN, Hive (metastore MySQL) et Mahout pour analyser la European Soccer Database. Ma part : l'authentification gcloud, la vérification de la réplication et la préparation de la démo.</p></article>
+<article class="lt glass" style="--c:#b9a7f5"><p class="cat"><i></i>IA</p><h3>Deep learning avec PyTorch</h3><p>Perceptron multicouche sur MNIST, puis un réseau convolutif (Conv2D 3x3, padding 1). FashionMNIST et CIFAR10 viennent ensuite.</p><span class="st">Réseau convolutif en cours</span></article>
+<article class="lt glass" style="--c:#84e2c4"><p class="cat"><i></i>Automatisation</p><h3>Alerte d'annonces CROUS</h3><p>Fork d'un notifier open source, lancé toutes les <span class="n">15 minutes</span> par GitHub Actions : emails via SMTP, déduplication par fichier d'état JSON, sélecteurs de repli et capture de debug après un changement de la page de connexion.</p></article>
+<article class="lt glass" style="--c:#8ec9f2"><p class="cat"><i></i>Big Data</p><h3>Spark dans Docker</h3><p>Un wordcount lancé avec <code>spark-submit</code> dans un conteneur, puis des requêtes Spark SQL dans Jupyter.</p><span class="st">En cours</span></article>
+<article class="lt glass" style="--c:#ffd872"><p class="cat"><i></i>ERP</p><h3>Odoo 19</h3><p>Scénarios d'entreprise de la vente jusqu'à la facture payée, champs et modèles ajoutés avec Odoo Studio, imports et exports de données.</p></article>
+<article class="lt glass" style="--c:#b9a7f5"><p class="cat"><i></i>IA</p><h3>Data science</h3><p>Classification MNIST avec descripteurs HOG sous scikit-image, élagage d'arbres de décision avec <code>ccp_alpha</code>, programmation logique inductive en Prolog avec Aleph sur les problèmes de Bongard.</p></article>
+<article class="lt glass" style="--c:#ffb08a"><p class="cat"><i></i>Qualité</p><h3>Audit de documentation CheckMaster</h3><p>Correction des incohérences de la documentation d'un schéma MySQL de 71 tables.</p></article>
+<article class="lt glass" style="--c:#f6a2c1"><p class="cat"><i></i>Modélisation</p><h3>Modèles dimensionnels</h3><p>Processus de prêt et de remboursement en étoile et en flocon, puis saisie des dépenses avec catégories et sous-catégories en flocon.</p></article>
+<article class="lt glass" style="--c:#f6a2c1"><p class="cat"><i></i>Modélisation</p><h3>UML des réclamations</h3><p>Cas d'utilisation, classes, états-transitions, activités et séquences pour un système de gestion des réclamations.</p></article>
+<article class="lt glass" style="--c:#8ec9f2"><p class="cat"><i></i>Analyse</p><h3>Ingénierie des exigences</h3><p>Retrouver le besoin à l'origine d'Uber et d'Instagram, puis classer les parties prenantes dans une matrice de Mendelow. Pour Instagram : prendre une photo, la rendre belle et la partager avec ses proches.</p></article>
+<article class="lt glass" style="--c:#b9a7f5"><p class="cat"><i></i>Veille</p><h3>Veille IA et réglementation</h3><p>Bulletins factuels et sourcés pour une entreprise fictive de conformité IA, par exemple sur l'appel de l'ONU à encadrer l'IA.</p></article>
+<article class="lt glass" style="--c:#b9a7f5"><p class="cat"><i></i>Veille</p><h3>Data Warehouses et Data Lakes</h3><p>Veille active en équipe de 3 : quelle architecture pour quel cas d'usage, avec un axe IA et un axe gouvernance, en 13 diapositives.</p></article>
+<article class="lt glass" style="--c:#84e2c4"><p class="cat"><i></i>Algorithmique</p><h3>Exercices Java</h3><p>Arbres binaires de recherche avec itérateur, parcours de graphes en largeur et en profondeur, composantes fortement connexes.</p></article>
+<article class="lt glass" style="--c:#ffb08a"><p class="cat"><i></i>Oral</p><h3>Pitch PlayStation 3</h3><p>En anglais et en équipe, vendre la PS3 à l'E3 2006. Ma partie : les caractéristiques techniques.</p></article>
+<article class="lt glass" style="--c:#f6a2c1"><p class="cat"><i></i>Produit</p><h3>SignLens</h3><p>Une idée de lunettes de réalité augmentée qui sous-titrent la langue des signes, défendue en cours comme un produit qui mérite le CES.</p></article>
+<article class="lt glass" style="--c:#ffd872"><p class="cat"><i></i>Anglais</p><h3>MEiMEL</h3><p>Projet en binôme pour pratiquer l'anglais au quotidien : discussions, stratégies d'échecs, séries en VO. Objectif : passer de B2 à C1.</p></article>
+</div>
+</div>
+</section>
+
+<section class="view pg" data-view="parcours" data-title="Parcours" data-pal="#8ec9f2,#ffb08a,#84e2c4" aria-label="Parcours" hidden>
+<div class="wrap">
+<header class="pg-h"><h1 tabindex="-1">Parcours</h1><p>Mon cursus MIAGE s'est fait en double diplomation entre l'Université Félix-Houphouët-Boigny, en Côte d'Ivoire, et l'Université de Rennes, où je suis aujourd'hui en Master 2.</p></header>
+<ol class="rail">
+<li class="glass"><p class="yr">2022 à 2025</p><h3>Licence MIAGE</h3><p class="mute">Université Félix-Houphouët-Boigny</p></li>
+<li class="glass"><p class="yr">Été 2025</p><h3>Stage développeur back-end Laravel et Spring Boot</h3><p class="mute">MasterSolut, de juillet à septembre 2025</p><ul><li>Microservice de géolocalisation et API REST pour une plateforme immobilière.</li><li>Back-office vendeur : gestion des biens, flux de données métier, sécurisation des accès.</li><li>Indexation et pagination pour accélérer les requêtes volumineuses.</li></ul></li>
+<li class="glass"><p class="yr">2025 à 2026</p><h3>Master 1 MIAGE</h3><p class="mute">Université Félix-Houphouët-Boigny</p></li>
+<li class="glass now"><p class="yr">Depuis 2026</p><h3>Master 2 MIAGE, parcours Data &amp; Business Intelligence</h3><p class="mute">Université de Rennes. Entrepôts de données, Cloud et Big Data, apprentissage profond, fouille de données, ingénierie des exigences, management des SI, ERP et veille.</p></li>
+</ol>
+<section class="sec" aria-labelledby="h-kit">
+<div class="sh"><h2 id="h-kit">Boîte à outils</h2><p>Chaque groupe renvoie aux projets où je l'ai utilisé.</p></div>
+<div class="kit">
+<article class="kb glass"><h3>Ingestion et transformation</h3><p class="chips"><span class="chip">Talend Open Studio</span><span class="chip">dbt</span><span class="chip">dbt Cloud</span><span class="chip">KNIME</span></p><p class="seen">Vu dans <a href="#ecommerce" data-go="ecommerce">e-commerce</a>, <a href="#prets" data-go="prets">prêts</a> et <a href="#flickr" data-go="flickr">Flickr</a></p></article>
+<article class="kb glass"><h3>Entrepôts et modélisation</h3><p class="chips"><span class="chip">Snowflake</span><span class="chip">Architecture médaillon</span><span class="chip">Étoile et flocon</span><span class="chip">SCD2</span><span class="chip">SSAS</span><span class="chip">MDX</span></p><p class="seen">Vu dans <a href="#ecommerce" data-go="ecommerce">e-commerce</a>, <a href="#prets" data-go="prets">prêts</a> et <a href="#warriors" data-go="warriors">Warriors</a></p></article>
+<article class="kb glass"><h3>Bases de données</h3><p class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Oracle et PL/SQL</span><span class="chip">SQL Server</span><span class="chip">Transactions ACID</span></p><p class="seen">Vu dans <a href="#soutra" data-go="soutra">Soutra Finance</a> et <a href="#warriors" data-go="warriors">Warriors</a></p></article>
+<article class="kb glass"><h3>Restitution</h3><p class="chips"><span class="chip">Power BI</span><span class="chip">Excel</span></p><p class="seen">Vu dans <a href="#soutra" data-go="soutra">Soutra Finance</a> et <a href="#warriors" data-go="warriors">Warriors</a></p></article>
+<article class="kb glass"><h3>Développement</h3><p class="chips"><span class="chip">Java</span><span class="chip">Spring Boot</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">JavaScript</span><span class="chip">Flutter</span><span class="chip">API REST</span><span class="chip">JWT</span></p><p class="seen">Vu dans <a href="#soutra" data-go="soutra">Soutra Finance</a>, <a href="#dataloop" data-go="dataloop">DataLoop</a> et mon stage chez MasterSolut</p></article>
+<article class="kb glass"><h3>Data science et Big Data</h3><p class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">scikit-learn</span><span class="chip">PyTorch</span><span class="chip">Spark SQL</span><span class="chip">Notions de Hadoop</span></p><p class="seen">Vu dans <a href="#labo" data-go="labo">le labo</a></p></article>
+<article class="kb glass"><h3>Outils</h3><p class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Flyway</span><span class="chip">DBeaver</span><span class="chip">DataGrip</span><span class="chip">Google Cloud</span></p><p class="seen">Vu dans <a href="#ecommerce" data-go="ecommerce">e-commerce</a>, <a href="#soutra" data-go="soutra">Soutra Finance</a> et <a href="#labo" data-go="labo">le labo</a></p></article>
+<article class="kb glass"><h3>Méthodes</h3><p class="chips"><span class="chip">UML</span><span class="chip">Ingénierie des exigences</span><span class="chip">Matrice de Mendelow</span><span class="chip">Documentation technique</span></p><p class="seen">Vu dans <a href="#flickr" data-go="flickr">Flickr</a> et <a href="#labo" data-go="labo">le labo</a></p></article>
+</div>
+</section>
+<section class="sec" aria-label="Langues et loisirs">
+<div class="duo"><article class="glass lift"><h3>Langues</h3><p>Français, langue maternelle.</p><p>Anglais B2, certifié EF SET en septembre 2026. Objectif : C1.</p></article><article class="glass"><h3>Hors écran</h3><p>Basketball, dessin et échecs.</p></article></div>
+</section>
+</div>
+</section>
+</main>
+
+<footer class="wrap foot" id="contact">
+<style>
+.foot{padding-top:110px;padding-bottom:28px}
+.cbox{position:relative;overflow:hidden;isolation:isolate;padding:clamp(26px,5vw,60px);border-radius:40px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px 50px;align-items:end}
+.cbox::before{content:"";position:absolute;z-index:-1;left:-15%;top:-60%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--a2),transparent 64%);opacity:.8}
+.cbox h2{font-size:clamp(34px,4.4vw,62px);font-weight:800;letter-spacing:-.045em;line-height:.95}
+.clinks{display:grid;gap:12px}
+.cl{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 14px;padding:14px 18px;border-radius:20px;background:var(--glass2);border:1px solid var(--edge)}
+.cl small{display:block;font-size:14px;color:var(--mute)}
+.cl a{font:700 21px/1.2 Syne,sans-serif;overflow-wrap:anywhere;text-underline-offset:4px}
+.cl .btn{min-height:44px;padding:0 16px;font-size:14px}
+.fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:22px;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.cbox{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="cbox glass lift">
+<h2>Un stage de 6 mois à partir de mars <span class="n">2027 ?</span></h2>
+<div class="clinks">
+<div class="cl"><div><small>Email</small><a href="mailto:soroemeric@gmail.com">soroemeric@gmail.com</a></div><button class="btn" id="copy" type="button">Copier l'adresse</button></div>
+<div class="cl"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/emeric-soro/">linkedin.com/in/emeric-soro</a></div></div>
+<div class="cl"><div><small>GitHub</small><a href="https://github.com/Emeric-Soro">github.com/Emeric-Soro</a></div></div>
+</div>
+</div>
+<p class="fine"><span>Eméric Soro, Rennes</span><span>Page mise à jour le 4 décembre 2026</span></p>
+</footer>
+
+<script>
+{
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const views=[...document.querySelectorAll('.view')],by={};for(const v of views)by[v.dataset.view]=v;
+const wipe=document.getElementById('wipe'),wt=document.getElementById('wipet');
+let cur=null,busy=false,pending=null;
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}},{threshold:.2});
+const jump=id=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+function swap(name){
+for(const v of views)v.hidden=v.dataset.view!==name;
+const v=by[name];cur=name;
+(v.dataset.pal||'').split(',').forEach((c,i)=>{if(c)root.style.setProperty('--a'+(i+1),c)});
+document.title=(name==='accueil'?'':v.dataset.title+' | ')+'Portfolio Eméric Soro';
+for(const a of document.querySelectorAll('.links [data-go]'))a.toggleAttribute('aria-current',a.dataset.go===name&&!a.dataset.scroll);
+window.scrollTo(0,0);
+for(const el of v.querySelectorAll('[data-anim]:not(.in)'))io.observe(el);
+if(pending){const p=pending;pending=null;setTimeout(()=>jump(p),90)}else if(name!=='accueil'||document.activeElement!==document.body){const h=v.querySelector('h1');if(h)h.focus({preventScroll:true})}
+}
+async function render(anim){
+let name=location.hash.slice(1);if(!by[name])name='accueil';
+if(name===cur){if(pending){const p=pending;pending=null;jump(p)}return}
+if(!anim||reduce||cur===null||!wipe.animate){swap(name);return}
+if(busy)return;busy=true;wt.textContent=by[name].dataset.title;
+const ez='cubic-bezier(.76,0,.24,1)',k=x=>({transform:'translateX('+x+') skewX(-10deg)'});
+try{await wipe.animate([k('-110%'),k('0%')],{duration:460,easing:ez,fill:'forwards'}).finished;swap(name);await wipe.animate([k('0%'),k('110%')],{duration:560,easing:ez,fill:'forwards'}).finished}catch(e){swap(name)}
+busy=false;const nx=location.hash.slice(1);if(by[nx]&&nx!==cur)render(true);
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go],[data-scroll]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const g=a.dataset.go,s=a.dataset.scroll;
+if(g&&g!==cur){pending=s||null;location.hash=g}else if(s)jump(s);else window.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+addEventListener('hashchange',()=>render(true));
+render(false);
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--gx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');c.style.setProperty('--gy',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')},{passive:true});
+const cb=document.getElementById('copy');
+if(cb){const l0=cb.textContent;cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('soroemeric@gmail.com');cb.textContent='Adresse copiée'}catch(e){cb.textContent="Copie bloquée, sélectionnez l'adresse"}setTimeout(()=>{cb.textContent=l0},2400)})}
+const md=document.getElementById('medal'),cv=document.getElementById('pcv');
+if(md&&cv&&cv.getContext){
+const ctx=cv.getContext('2d'),COL={raw:'140,150,178',br:'224,120,70',si:'96,150,214',go:'226,164,18',rj:'236,72,120'};
+let W=0,H=0,P=[],run=false,seen=false,last=0,raf=0;
+const spawn=(p,init)=>{p.x=W/2+(Math.random()-.5)*W*.17;p.y=init?H*(.12+Math.random()*.72):H*(.11+Math.random()*.03);p.v=H*(.065+Math.random()*.06);p.r=1.8+Math.random()*2.2;p.bad=Math.random()<.15;p.out=false;p.vx=0;p.a=1;return p};
+const zone=y=>y<H*.31?'raw':y<H*.5?'br':y<H*.69?'si':'go';
+const frame=dt=>{ctx.clearRect(0,0,W,H);for(const p of P){
+if(p.out){p.x+=p.vx*dt;p.y+=p.v*.2*dt;p.a-=dt*.65;if(p.a<=0)spawn(p)}
+else{p.y+=p.v*dt;if(p.bad&&p.y>H*.5){p.out=true;p.vx=W*(.22+Math.random()*.14)}if(p.y>H*.86)spawn(p)}
+const f=p.out?Math.max(0,p.a):Math.max(0,Math.min(1,(H*.86-p.y)/(H*.06))),c=COL[p.out?'rj':zone(p.y)],col='rgba('+c+','+(.95*f).toFixed(3)+')';
+ctx.beginPath();ctx.arc(p.x,p.y,p.r+(p.bad?.8:0),0,6.2832);
+if(p.bad){ctx.lineWidth=1.5;ctx.strokeStyle=col;ctx.stroke()}else{ctx.fillStyle=col;ctx.fill()}}};
+const tick=t=>{if(!run)return;const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;frame(dt);raf=requestAnimationFrame(tick)};
+const start=()=>{if(run||reduce||!seen||document.hidden)return;run=true;last=performance.now();raf=requestAnimationFrame(tick)};
+const stop=()=>{run=false;cancelAnimationFrame(raf)};
+const reset=()=>{const r=md.getBoundingClientRect();if(!r.width)return;const d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);const n=Math.max(40,Math.min(100,Math.round(W*H/3000)));P=Array.from({length:n},()=>spawn({},true));frame(0)};
+const ro=new ResizeObserver(reset);ro.observe(md);
+const vo=new IntersectionObserver(es=>{seen=es[0].isIntersecting;if(seen)start();else stop()});vo.observe(md);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+if(!reduce&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{md.style.setProperty('--mx',(e.clientX/innerWidth*2-1).toFixed(3));md.style.setProperty('--my',(e.clientY/innerHeight*2-1).toFixed(3))},{passive:true});
+}
+}
+</script>
+</body>
+</html>
