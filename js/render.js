@@ -1252,7 +1252,7 @@ window.PORTFOLIO_RENDER = (function () {
       el('nav', { className: 'study-pager', 'aria-label': 'Autres études de cas' }, [
         el(
           'a',
-          { className: 'pager-link', href: `#${proj.prev.id}`, dataset: { go: proj.prev.id } },
+          { className: 'pager-link is-prev', href: `#${proj.prev.id}`, dataset: { go: proj.prev.id, dir: 'prev' } },
           [
             el('span', { className: 'pager-dir' }, [
               icons.ui('arrowLeft'),
@@ -1263,7 +1263,7 @@ window.PORTFOLIO_RENDER = (function () {
         ),
         el(
           'a',
-          { className: 'pager-link', href: `#${proj.next.id}`, dataset: { go: proj.next.id } },
+          { className: 'pager-link is-next', href: `#${proj.next.id}`, dataset: { go: proj.next.id, dir: 'next' } },
           [
             el('span', { className: 'pager-dir' }, [
               el('span', { text: site.ui.nextStudy }),
@@ -1283,6 +1283,27 @@ window.PORTFOLIO_RENDER = (function () {
   /* ------------------------------------------------------------------------
      VUE LABO (Catalogue filtrable sans cards, hiérarchie h1 → h2 → h3 valide)
      ------------------------------------------------------------------------ */
+  function renderLabEntries(site, labo, activeCategory = 'Tous') {
+    const visibleItems =
+      activeCategory === site.ui.allCategories
+        ? labo.items
+        : labo.items.filter((item) => item.category === activeCategory);
+
+    return visibleItems.map((item) =>
+      el('article', { className: 'lab-entry' }, [
+        el('div', { className: 'lab-meta' }, [
+          el('span', { className: 'lab-cat' }, [
+            el('span', { className: `lab-cat-dot tone-${item.tone}`, 'aria-hidden': 'true' }),
+            el('span', { text: item.category })
+          ]),
+          item.status ? el('span', { className: 'lab-status', text: item.status }) : null
+        ]),
+        el('h3', { text: item.title }),
+        richEl('p', {}, item.text)
+      ])
+    );
+  }
+
   function renderLabo(site, labo, activeCategory = 'Tous') {
     const categories = [
       site.ui.allCategories,
@@ -1310,27 +1331,10 @@ window.PORTFOLIO_RENDER = (function () {
       )
     );
 
-    const visibleItems =
-      activeCategory === site.ui.allCategories
-        ? labo.items
-        : labo.items.filter((item) => item.category === activeCategory);
-
     const directory = el(
       'div',
       { className: 'lab-directory', id: 'lab-directory' },
-      visibleItems.map((item) =>
-        el('article', { className: 'lab-entry' }, [
-          el('div', { className: 'lab-meta' }, [
-            el('span', { className: 'lab-cat' }, [
-              el('span', { className: `lab-cat-dot tone-${item.tone}`, 'aria-hidden': 'true' }),
-              el('span', { text: item.category })
-            ]),
-            item.status ? el('span', { className: 'lab-status', text: item.status }) : null
-          ]),
-          el('h3', { text: item.title }),
-          richEl('p', {}, item.text)
-        ])
-      )
+      renderLabEntries(site, labo, activeCategory)
     );
 
     const liveStatus = el('p', {
@@ -1354,109 +1358,15 @@ window.PORTFOLIO_RENDER = (function () {
     ]);
   }
 
-  /* ------------------------------------------------------------------------
-     VUE PARCOURS (Chronologie éditoriale, boîte à outils, langues & loisirs)
-     ------------------------------------------------------------------------ */
-  function renderParcours(site, parcours, activeToolProject = 'all') {
+  function buildToolboxContent(parcours, activeToolProject = 'all') {
     const icons = window.PORTFOLIO_ICONS;
     const tb = parcours.toolbox;
-    const header = el('section', { className: 'page-header', 'aria-label': parcours.ariaLabel }, [
-      el('div', { className: 'wrap page-header-grid' }, [
-        el('h1', { tabindex: '-1', text: parcours.title }),
-        el('p', { text: parcours.lead })
-      ])
-    ]);
-
-    const timeline = el('section', { className: 'band band-compact', 'aria-labelledby': 'h-timeline' }, [
-      el('div', { className: 'wrap' }, [
-        el('h2', { className: 'sr-only', id: 'h-timeline', text: parcours.timelineHeading }),
-        el(
-          'ol',
-          { className: 'timeline-list' },
-          parcours.timeline.map((step) =>
-            el('li', { className: `timeline-item${step.current ? ' is-current' : ''}` }, [
-              el('p', { className: 'timeline-period' }, [
-                el('span', { className: 'timeline-dot', 'aria-hidden': 'true' }),
-                el('span', { text: step.period })
-              ]),
-              el('div', { className: 'timeline-content' }, [
-                el('h3', { text: step.title }),
-                el('p', { className: 'timeline-place', text: step.place }),
-                step.bullets
-                  ? el(
-                      'ul',
-                      { className: 'timeline-bullets' },
-                      step.bullets.map((b) => el('li', { text: b }))
-                    )
-                  : null,
-                step.current ? renderAvailabilityNote(site, 'timeline-avail') : null
-              ])
-            ])
-          )
-        )
-      ])
-    ]);
-
     const visibleGroups =
       activeToolProject === 'all'
         ? tb.groups
         : tb.groups.filter((g) => (g.projects || []).includes(activeToolProject));
 
-    const projectFilterBar = el(
-      'div',
-      {
-        className: 'toolbox-controls',
-        role: 'group',
-        'aria-label': tb.filterLabel
-      },
-      [
-        el('div', { className: 'filter-bar toolbox-filter-bar' },
-          tb.projectFilters.map((f) => {
-            const count =
-              f.id === 'all'
-                ? tb.groups.length
-                : tb.groups.filter((g) => (g.projects || []).includes(f.id)).length;
-            return el(
-              'button',
-              {
-                type: 'button',
-                className: 'filter-btn',
-                'aria-pressed': f.id === activeToolProject ? 'true' : 'false',
-                dataset: { toolFilter: f.id }
-              },
-              [
-                el('span', { text: f.label }),
-                el('span', { className: 'filter-count', text: String(count) })
-              ]
-            );
-          })
-        ),
-        activeToolProject !== 'all'
-          ? el(
-              'a',
-              {
-                className: 'toolbox-jump',
-                href: `#${activeToolProject}`,
-                dataset: { go: activeToolProject }
-              },
-              [
-                el('span', {
-                  text:
-                    activeToolProject === 'labo'
-                      ? tb.openLabLabel
-                      : `${tb.openProjectLabel} : ${
-                          (tb.projectFilters.find((f) => f.id === activeToolProject) || {}).label || ''
-                        }`
-                }),
-                icons.ui('arrowRight')
-              ]
-            )
-          : null
-      ]
-    );
-
     function renderToolGroup(grp) {
-      const accentCls = grp.accent ? ` accent-${grp.accent}` : '';
       const toolItems = grp.tools.map((toolName) => {
         const meta = tb.toolIcons && tb.toolIcons[toolName];
         if (meta && meta.file) {
@@ -1522,6 +1432,29 @@ window.PORTFOLIO_RENDER = (function () {
       ]);
     }
 
+    const jumpEl =
+      activeToolProject !== 'all'
+        ? el(
+            'a',
+            {
+              className: 'toolbox-jump',
+              href: `#${activeToolProject}`,
+              dataset: { go: activeToolProject }
+            },
+            [
+              el('span', {
+                text:
+                  activeToolProject === 'labo'
+                    ? tb.openLabLabel
+                    : `${tb.openProjectLabel} : ${
+                        (tb.projectFilters.find((f) => f.id === activeToolProject) || {}).label || ''
+                      }`
+              }),
+              icons.ui('arrowRight')
+            ]
+          )
+        : null;
+
     const pillarBlocks =
       activeToolProject === 'all'
         ? tb.pillars.map((pillar) => {
@@ -1533,6 +1466,88 @@ window.PORTFOLIO_RENDER = (function () {
           })
         : [el('div', { className: 'toolbox-grid' }, visibleGroups.map(renderToolGroup))];
 
+    return { jumpEl, pillarBlocks, count: visibleGroups.length };
+  }
+
+  /* ------------------------------------------------------------------------
+     VUE PARCOURS (Chronologie éditoriale, boîte à outils, langues & loisirs)
+     ------------------------------------------------------------------------ */
+  function renderParcours(site, parcours, activeToolProject = 'all') {
+    const tb = parcours.toolbox;
+    const header = el('section', { className: 'page-header', 'aria-label': parcours.ariaLabel }, [
+      el('div', { className: 'wrap page-header-grid' }, [
+        el('h1', { tabindex: '-1', text: parcours.title }),
+        el('p', { text: parcours.lead })
+      ])
+    ]);
+
+    const timeline = el('section', { className: 'band band-compact', 'aria-labelledby': 'h-timeline' }, [
+      el('div', { className: 'wrap' }, [
+        el('h2', { className: 'sr-only', id: 'h-timeline', text: parcours.timelineHeading }),
+        el(
+          'ol',
+          { className: 'timeline-list' },
+          parcours.timeline.map((step) =>
+            el('li', { className: `timeline-item${step.current ? ' is-current' : ''}` }, [
+              el('p', { className: 'timeline-period' }, [
+                el('span', { className: 'timeline-dot', 'aria-hidden': 'true' }),
+                el('span', { text: step.period })
+              ]),
+              el('div', { className: 'timeline-content' }, [
+                el('h3', { text: step.title }),
+                el('p', { className: 'timeline-place', text: step.place }),
+                step.bullets
+                  ? el(
+                      'ul',
+                      { className: 'timeline-bullets' },
+                      step.bullets.map((b) => el('li', { text: b }))
+                    )
+                  : null,
+                step.current ? renderAvailabilityNote(site, 'timeline-avail') : null
+              ])
+            ])
+          )
+        )
+      ])
+    ]);
+
+    const { jumpEl, pillarBlocks } = buildToolboxContent(parcours, activeToolProject);
+
+    const projectFilterBar = el(
+      'div',
+      {
+        className: 'toolbox-controls',
+        role: 'group',
+        'aria-label': tb.filterLabel
+      },
+      [
+        el(
+          'div',
+          { className: 'filter-bar toolbox-filter-bar' },
+          tb.projectFilters.map((f) => {
+            const count =
+              f.id === 'all'
+                ? tb.groups.length
+                : tb.groups.filter((g) => (g.projects || []).includes(f.id)).length;
+            return el(
+              'button',
+              {
+                type: 'button',
+                className: 'filter-btn',
+                'aria-pressed': f.id === activeToolProject ? 'true' : 'false',
+                dataset: { toolFilter: f.id }
+              },
+              [
+                el('span', { text: f.label }),
+                el('span', { className: 'filter-count', text: String(count) })
+              ]
+            );
+          })
+        ),
+        el('div', { id: 'toolbox-jump-slot', className: 'toolbox-jump-slot' }, jumpEl ? [jumpEl] : [])
+      ]
+    );
+
     const toolbox = el('section', { className: 'band band-alt', 'aria-labelledby': 'h-toolbox' }, [
       el('div', { className: 'wrap' }, [
         el('div', { className: 'section-head' }, [
@@ -1541,7 +1556,7 @@ window.PORTFOLIO_RENDER = (function () {
         ]),
         projectFilterBar,
         el('p', { className: 'sr-only', id: 'toolbox-filter-status', 'aria-live': 'polite' }),
-        ...pillarBlocks,
+        el('div', { id: 'toolbox-groups-root' }, pillarBlocks),
         el('p', { className: 'toolbox-trademark', text: tb.trademarkNote })
       ])
     ]);
@@ -1640,7 +1655,9 @@ window.PORTFOLIO_RENDER = (function () {
     renderHome,
     renderCaseStudy,
     renderLabo,
+    renderLabEntries,
     renderParcours,
+    buildToolboxContent,
     renderFooter
   };
 })();

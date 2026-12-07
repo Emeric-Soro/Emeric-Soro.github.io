@@ -217,17 +217,3 @@ h1[tabindex]:focus {
 .muted {
   color: var(--ink-2);
 }
-
-/* Respect équilibré de prefers-reduced-motion :
-   coupe les animations continues et le défilement forcé, tout en gardant
-   les transitions douces d'interface fluides (jamais de saut brusque à 0ms). */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .view-stage,
-  .arch-flow.is-knime.in-view .arch-stage-list li::before {
-    animation: none !important;
-  }
-}

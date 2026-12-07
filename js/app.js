@@ -11,11 +11,12 @@
   const content = window.PORTFOLIO_CONTENT;
   const render = window.PORTFOLIO_RENDER;
   const icons = window.PORTFOLIO_ICONS;
+  const motion = window.PORTFOLIO_MOTION;
+  const transition = window.PORTFOLIO_TRANSITION;
   if (!content || !render) return;
 
   const { site, projects, labo, parcours } = content;
   const projectMap = new Map(projects.map((p) => [p.id, p]));
-  const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const bannerEl = document.getElementById('avail-banner');
   const headerEl = document.getElementById('site-header');
@@ -61,6 +62,9 @@
         localStorage.setItem('emeric-theme', next);
       } catch (_) {}
       syncThemeButton();
+      if (motion && typeof motion.animateThemeToggle === 'function') {
+        motion.animateThemeToggle(themeBtn);
+      }
       window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: next } }));
     });
   }
@@ -182,7 +186,11 @@
     }
   }
 
-  window.addEventListener('scroll', () => updateNavbarScroll(false), { passive: true });
+  if (motion && typeof motion.init === 'function') {
+    motion.init({ onScroll: () => updateNavbarScroll(false) });
+  } else {
+    window.addEventListener('scroll', () => updateNavbarScroll(false), { passive: true });
+  }
   window.addEventListener('resize', () => updateNavbarScroll(true), { passive: true });
   if (bannerEl && 'ResizeObserver' in window) {
     new ResizeObserver(() => updateNavbarScroll(true)).observe(bannerEl);
@@ -197,8 +205,12 @@
     requestAnimationFrame(() => {
       drawerEl.setAttribute('data-open', 'true');
       drawerBackdrop.setAttribute('data-open', 'true');
+      if (motion && typeof motion.animateDrawerOpen === 'function') {
+        motion.animateDrawerOpen(drawerEl);
+      }
     });
     if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'true');
+    if (motion && typeof motion.pauseScroll === 'function') motion.pauseScroll();
     document.body.style.overflow = 'hidden';
     if (menuCloseBtn) menuCloseBtn.focus();
   }
@@ -210,6 +222,7 @@
     drawerBackdrop.removeAttribute('data-open');
     if (menuOpenBtn) menuOpenBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    if (motion && typeof motion.resumeScroll === 'function') motion.resumeScroll();
     setTimeout(() => {
       if (!drawerOpen) drawerEl.hidden = true;
     }, 320);
@@ -261,11 +274,13 @@
         )
       : null;
 
-  /* 6. Routage des vues */
+  /* 6. Routage des vues avec transition éditoriale nommée */
   let currentView = null;
   let pendingScrollTarget = null;
+  let pendingDirection = 'default';
   let activeLabCategory = site.ui.allCategories;
   let activeToolProject = 'all';
+  let touchTileObserver = null;
 
   function resolveViewName() {
     const raw = (window.location.hash || '').replace(/^#/, '').trim();
@@ -273,16 +288,20 @@
     return 'accueil';
   }
 
-  function scrollToElement(id) {
+  function scrollToElement(id, immediate = false) {
+    if (motion && typeof motion.scrollTo === 'function') {
+      motion.scrollTo(id, { immediate });
+      return;
+    }
     const target = document.getElementById(id);
     if (!target) return;
     target.scrollIntoView({
-      behavior: reducedMotion() ? 'auto' : 'smooth',
+      behavior: immediate ? 'auto' : 'smooth',
       block: 'start'
     });
   }
 
-  function syncNavCurrent(viewName) {
+  function syncNavCurrent(viewName, immediate = false) {
     const isProject = projectMap.has(viewName);
     document.querySelectorAll('[data-go]').forEach((el) => {
       const go = el.dataset.go;
@@ -301,9 +320,25 @@
       else if (viewName === 'parcours') mobileContextEl.textContent = parcours.title;
       else if (projectMap.has(viewName)) mobileContextEl.textContent = projectMap.get(viewName).navTitle;
     }
+
+    if (motion && typeof motion.syncNavIndicator === 'function') {
+      motion.syncNavIndicator(immediate);
+    }
   }
 
-  function mountView(viewName, isInitial) {
+  function mountView(viewName, isInitial, opts = {}) {
+    const deferEnter = Boolean(opts.deferEnter);
+    const manageScroll = opts.manageScroll !== false;
+
+    /* Nettoie proprement la scène 3D, les observers et les ScrollTriggers précédents */
+    if (window.PORTFOLIO_MEDALLION && typeof window.PORTFOLIO_MEDALLION.unmount === 'function') {
+      window.PORTFOLIO_MEDALLION.unmount();
+    }
+    if (touchTileObserver) {
+      touchTileObserver.disconnect();
+      touchTileObserver = null;
+    }
+
     currentView = viewName;
 
     let fragment;
@@ -326,65 +361,64 @@
 
     mainEl.replaceChildren(fragment);
     document.title = pageTitle;
-    syncNavCurrent(viewName);
+    syncNavCurrent(viewName, isInitial);
+
+    if (manageScroll && !pendingScrollTarget) {
+      if (motion && typeof motion.scrollTo === 'function') {
+        motion.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+      updateNavbarScroll(true);
+    }
 
     if (viewName === 'accueil' && window.PORTFOLIO_MEDALLION) {
       window.PORTFOLIO_MEDALLION.mount(site.ui);
     }
 
-    /* Chorégraphie des cards d'études de cas (entrée une seule fois + activation tactile) */
+    /* Sur écrans tactiles sans survol, réveille les visuels des études de cas au passage */
     const bento = mainEl.querySelector('#case-bento');
-    if (bento && 'IntersectionObserver' in window) {
-      bento.classList.add('motion-armed');
-      const bentoIo = new IntersectionObserver(
+    if (bento && 'IntersectionObserver' in window && !window.matchMedia('(hover: hover)').matches) {
+      touchTileObserver = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {
-            if (entry.isIntersecting) {
-              requestAnimationFrame(() => {
-                bento.classList.add('motion-in');
-                bento.classList.remove('motion-armed');
-              });
-              bentoIo.disconnect();
-            }
+            entry.target.classList.toggle('is-in-view', entry.isIntersecting);
           }
         },
-        { threshold: 0.02, rootMargin: '0px 0px -20px 0px' }
+        { threshold: 0.45 }
       );
-      bentoIo.observe(bento);
-
-      /* Sur écrans tactiles sans survol, réveille l'animation de chaque visuel au passage */
-      if (!window.matchMedia('(hover: hover)').matches) {
-        const tileIo = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              entry.target.classList.toggle('is-in-view', entry.isIntersecting);
-            }
-          },
-          { threshold: 0.45 }
-        );
-        bento.querySelectorAll('.case-tile').forEach((t) => tileIo.observe(t));
-      }
+      bento.querySelectorAll('.case-tile').forEach((t) => touchTileObserver.observe(t));
     }
 
-    if (animObserver) {
+    if (animObserver && !motion) {
       mainEl.querySelectorAll('[data-anim]').forEach((el) => animObserver.observe(el));
     }
 
     mountArchitectureInteractions(mainEl);
 
-    if (pendingScrollTarget) {
+    if (motion && typeof motion.prepareView === 'function') {
+      motion.prepareView(mainEl, viewName, { deferEnter });
+    }
+
+    if (manageScroll && pendingScrollTarget) {
       const targetId = pendingScrollTarget;
       pendingScrollTarget = null;
       requestAnimationFrame(() => scrollToElement(targetId));
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      updateNavbarScroll(true);
-      if (!isInitial) {
-        const heading = mainEl.querySelector('h1');
-        if (heading) heading.focus({ preventScroll: true });
-      }
+    } else if (manageScroll && !isInitial && !deferEnter) {
+      const heading = mainEl.querySelector('h1');
+      if (heading) heading.focus({ preventScroll: true });
     }
   }
+
+  /* Si le module ES Three.js termine son chargement juste après le montage initial d'accueil */
+  window.addEventListener('portfolio:logo3d-ready', () => {
+    if (currentView === 'accueil' && window.PORTFOLIO_MEDALLION) {
+      const stage = document.getElementById('refinery-stage');
+      if (stage && stage.dataset.renderer !== 'three') {
+        window.PORTFOLIO_MEDALLION.mount(site.ui);
+      }
+    }
+  });
 
   /* 6b. Interactions des diagrammes d'architecture (pipeline, étoile, boucle) */
   function mountArchitectureInteractions(root) {
@@ -553,41 +587,109 @@
         pendingScrollTarget = null;
         scrollToElement(id);
       }
+      pendingDirection = 'default';
       return;
     }
-    mountView(targetView, isInitial);
+
+    if (isInitial || !transition || currentView === null) {
+      pendingDirection = 'default';
+      mountView(targetView, isInitial, { deferEnter: false });
+      return;
+    }
+
+    const direction = pendingDirection;
+    pendingDirection = 'default';
+    const scrollAfter = pendingScrollTarget;
+    pendingScrollTarget = null;
+    const meta = transition.describeView(targetView, content, direction);
+
+    transition.run({
+      meta,
+      onSwap: () => {
+        mountView(targetView, false, { deferEnter: true, manageScroll: false });
+        if (scrollAfter) {
+          /* Positionne déjà le scroll vers la section visée avant le lever du rideau */
+          scrollToElement(scrollAfter, true);
+          updateNavbarScroll(true);
+        } else {
+          if (motion && typeof motion.scrollTo === 'function') {
+            motion.scrollTo(0, { immediate: true });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }
+          updateNavbarScroll(true);
+        }
+      },
+      onEnterReady: () => {
+        if (motion && typeof motion.playViewEnter === 'function') {
+          motion.playViewEnter();
+        }
+      },
+      onComplete: () => {
+        if (!scrollAfter) {
+          const heading = mainEl.querySelector('h1');
+          if (heading) heading.focus({ preventScroll: true });
+        }
+        if (motion && typeof motion.refresh === 'function') {
+          motion.refresh();
+        }
+      }
+    });
   }
 
-  /* Délégation des clics de navigation et de filtres Labo */
+  /* Délégation des clics de navigation et des filtres animés sur place */
   document.addEventListener('click', (e) => {
     const toolFilterBtn = e.target.closest('[data-tool-filter]');
     if (toolFilterBtn) {
-      activeToolProject = toolFilterBtn.dataset.toolFilter;
-      const prevY = window.scrollY;
-      mountView('parcours', true);
-      window.scrollTo({ top: prevY, behavior: 'auto' });
-      updateNavbarScroll(true);
-      const status = document.getElementById('toolbox-filter-status');
-      const count = mainEl.querySelectorAll('.toolbox-group').length;
-      if (status) {
-        status.textContent = `${count} groupes d'outils affichés.`;
+      const nextFilter = toolFilterBtn.dataset.toolFilter;
+      if (nextFilter === activeToolProject) return;
+      activeToolProject = nextFilter;
+
+      mainEl.querySelectorAll('[data-tool-filter]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.toolFilter === activeToolProject ? 'true' : 'false');
+      });
+
+      const groupsRoot = document.getElementById('toolbox-groups-root');
+      const jumpSlot = document.getElementById('toolbox-jump-slot');
+      if (groupsRoot && typeof render.buildToolboxContent === 'function') {
+        const { jumpEl, pillarBlocks, count } = render.buildToolboxContent(parcours, activeToolProject);
+        groupsRoot.replaceChildren(...pillarBlocks);
+        if (jumpSlot) {
+          jumpSlot.replaceChildren(...(jumpEl ? [jumpEl] : []));
+        }
+        const status = document.getElementById('toolbox-filter-status');
+        if (status) {
+          status.textContent = `${count} groupes d'outils affichés.`;
+        }
+        if (motion && typeof motion.animateFilteredItems === 'function') {
+          motion.animateFilteredItems(groupsRoot, '.toolbox-group');
+        }
       }
-      const activeBtn = mainEl.querySelector(`[data-tool-filter="${CSS.escape(activeToolProject)}"]`);
-      if (activeBtn) activeBtn.focus({ preventScroll: true });
       return;
     }
 
     const filterBtn = e.target.closest('[data-lab-filter]');
     if (filterBtn) {
-      activeLabCategory = filterBtn.dataset.labFilter;
-      mountView('labo', true);
-      const status = document.getElementById('lab-filter-status');
-      const count = document.querySelectorAll('#lab-directory .lab-entry').length;
-      if (status) {
-        status.textContent = `${count} travaux affichés pour la catégorie ${activeLabCategory}.`;
+      const nextCat = filterBtn.dataset.labFilter;
+      if (nextCat === activeLabCategory) return;
+      activeLabCategory = nextCat;
+
+      mainEl.querySelectorAll('[data-lab-filter]').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.labFilter === activeLabCategory ? 'true' : 'false');
+      });
+
+      const directory = document.getElementById('lab-directory');
+      if (directory && typeof render.renderLabEntries === 'function') {
+        const entries = render.renderLabEntries(site, labo, activeLabCategory);
+        directory.replaceChildren(...entries);
+        const status = document.getElementById('lab-filter-status');
+        if (status) {
+          status.textContent = `${entries.length} travaux affichés pour la catégorie ${activeLabCategory}.`;
+        }
+        if (motion && typeof motion.animateFilteredItems === 'function') {
+          motion.animateFilteredItems(directory, '.lab-entry');
+        }
       }
-      const activeBtn = mainEl.querySelector(`[data-lab-filter="${CSS.escape(activeLabCategory)}"]`);
-      if (activeBtn) activeBtn.focus();
       return;
     }
 
@@ -597,16 +699,22 @@
     e.preventDefault();
     const go = navTrigger.dataset.go;
     const scroll = navTrigger.dataset.scroll;
+    const dir = navTrigger.dataset.dir || 'default';
 
     if (drawerOpen) closeDrawer(false);
 
     if (go && go !== currentView) {
       pendingScrollTarget = scroll || null;
+      pendingDirection = dir;
       window.location.hash = go;
     } else if (scroll) {
       scrollToElement(scroll);
     } else {
-      window.scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+      if (motion && typeof motion.scrollTo === 'function') {
+        motion.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
   });
 
@@ -646,6 +754,9 @@
 
       copyLabel.textContent = message;
       copyBtn.replaceChildren(icons.ui(ok ? 'check' : 'copy'), copyLabel);
+      if (motion && typeof motion.pulseFeedback === 'function') {
+        motion.pulseFeedback(copyBtn);
+      }
       if (copyStatus) copyStatus.textContent = message;
 
       clearTimeout(copyTimer);
