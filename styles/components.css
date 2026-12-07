@@ -2847,3 +2847,67 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ==== Relief des cartes : bordure fine, reflet interne, ombre en deux couches ==== */
+.case-surface,
+.star-table,
+.loop-node,
+.arch-node {
+  --card-lift: 0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 1px 2px rgba(10, 16, 28, 0.14),
+    0 8px 20px -10px rgba(10, 16, 28, 0.28);
+  box-shadow: var(--card-lift);
+}
+
+.star-table,
+.loop-node,
+.arch-node {
+  border: 1px solid var(--rule);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 55%);
+}
+
+.star-table:hover,
+.loop-node:hover {
+  border-color: var(--rule-strong);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, var(--shadow-card-hover);
+}
+
+.star-table.is-fact {
+  border-color: transparent;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 2px 4px rgba(10, 16, 28, 0.2),
+    0 18px 34px -14px rgba(10, 16, 28, 0.5);
+}
+
+.star-table.is-dim[data-is-active='true'],
+.loop-node[data-is-active='true'] {
+  border-color: var(--gold);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, var(--shadow-card-hover);
+}
+
+.case-surface {
+  box-shadow: var(--card-lift);
+}
+
+.case-tile:hover .case-surface,
+.case-tile:focus-visible .case-surface {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.07) inset, var(--shadow-card-hover);
+}
+
+.case-tile.is-flagship .case-surface {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset,
+    0 2px 6px rgba(10, 16, 28, 0.25),
+    0 28px 54px -24px rgba(10, 16, 28, 0.6);
+}
+
+.case-tile.is-flagship:hover .case-surface {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset,
+    0 34px 64px -24px rgba(10, 16, 28, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-table:hover,
+  .loop-node:hover {
+    transform: none;
+  }
+}
