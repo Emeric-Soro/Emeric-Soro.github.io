@@ -421,6 +421,7 @@ window.PORTFOLIO_MOTION = (function () {
       viewCtx.revert();
       viewCtx = null;
     }
+    document.querySelectorAll('.is-gsap').forEach((el) => el.classList.remove('is-gsap'));
   }
 
   function wrapHeroLines(heroNameEl) {
@@ -454,6 +455,24 @@ window.PORTFOLIO_MOTION = (function () {
       if (knime) knime.classList.add('in-view');
       return;
     }
+
+    /* Les transitions CSS (opacity/transform) combattent GSAP à chaque frame et figent
+       les éléments à mi-course. Pendant tout tween d'apparition, on coupe les transitions
+       (.is-gsap) puis on rend la main au CSS en fin de tween. */
+    gsap.defaults({
+      onStart() {
+        if (!this.vars || (this.vars.autoAlpha === undefined && this.vars.opacity === undefined)) return;
+        if (typeof this.targets !== 'function') return;
+        this.targets().forEach((t) => t && t.classList && t.classList.add('is-gsap'));
+      },
+      onComplete() {
+        if (!this.vars || (this.vars.autoAlpha === undefined && this.vars.opacity === undefined)) return;
+        if (typeof this.targets !== 'function') return;
+        const ts = this.targets().filter((t) => t && t.classList);
+        gsap.set(ts, { clearProps: 'opacity,visibility,transform' });
+        ts.forEach((t) => t.classList.remove('is-gsap'));
+      }
+    });
 
     const deferEnter = Boolean(options.deferEnter);
     const dynamicCleanups = [];

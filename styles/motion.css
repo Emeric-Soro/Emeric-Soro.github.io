@@ -422,3 +422,10 @@ html.has-motion .nav-links .nav-link[aria-current='page']:not(.is-contact) {
 .arch-pipeline.is-revealing .arch-tier * {
   transition: none !important;
 }
+
+/* Coupe les transitions CSS pendant les tweens GSAP d'apparition (évite les états figés à mi-course) */
+.is-gsap,
+.is-gsap::before,
+.is-gsap::after {
+  transition: none !important;
+}
