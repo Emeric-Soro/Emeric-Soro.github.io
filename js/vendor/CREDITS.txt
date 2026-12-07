@@ -1,0 +1,4 @@
+Static vendored libraries (GitHub Pages zero-build compatible):
+- GSAP 3.12.7 (gsap.min.js, ScrollTrigger.min.js) — https://gsap.com (Standard No Charge License)
+- Lenis 1.1.20 (lenis.min.js, lenis.css) — https://github.com/darkroomengineering/lenis (MIT License)
+- Three.js 0.170.0 (three.min.js global IIFE wrapped from three.module.min.js) — https://threejs.org (MIT License)
