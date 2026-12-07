@@ -1,0 +1,424 @@
+/* ==========================================================================
+   SYSTÈME DE MOUVEMENT, TRANSITION DE PAGE & SCÈNE 3D THREE.JS
+   - Compatible 100 % statique GitHub Pages (aucune étape de build).
+   - Aligne la transition de page et la scène 3D sur « Atelier Minéral ».
+   - Visibilité garantie sans JS, animations actives quel que soit le réglage OS.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. LENIS SMOOTH SCROLL & GESTION DU DÉFILEMENT
+   -------------------------------------------------------------------------- */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+/* Quand GSAP orchestre les entrées, désactive le keyframe CSS concurrent */
+html.has-motion .view-stage {
+  animation: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. BARRE DE PROGRESSION DE LECTURE (2px architectural, zéro surcharge)
+   -------------------------------------------------------------------------- */
+
+.scroll-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 110;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms var(--ease-std);
+}
+
+.scroll-progress-track[data-visible='true'] {
+  opacity: 1;
+}
+
+.scroll-progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--bronze) 0%, var(--silver) 50%, var(--gold) 100%);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVBAR : INDICATEUR GLISSANT ACTIF + MICRO-STRATES LOGO AU SURVOL
+   -------------------------------------------------------------------------- */
+
+.nav-links {
+  position: relative;
+}
+
+.nav-links .nav-link {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-active-pill {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 38px;
+  margin-top: -19px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  will-change: transform, width, opacity;
+}
+
+html.has-motion .nav-links .nav-link[aria-current='page']:not(.is-contact) {
+  background: transparent;
+}
+
+/* Micro-respiration architecturale des 4 strates du symbole dans le header */
+.nav-brand .nav-mark path {
+  transition: transform 320ms var(--ease-expo);
+}
+
+.nav-brand:hover .nav-mark {
+  transform: none;
+}
+
+.nav-brand:hover .nav-mark .bm-bronze {
+  transform: translateY(-6px);
+}
+
+.nav-brand:hover .nav-mark .bm-gold {
+  transform: translateY(6px);
+}
+
+.nav-brand:hover .nav-mark .bm-reject {
+  transform: translate(7px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   4. SCÈNE 3D THREE.JS DU LOGO STRATES MÉDAILLON (Hero)
+   -------------------------------------------------------------------------- */
+
+.refinery-webgl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  touch-action: pan-y;
+}
+
+.refinery-stage[data-renderer='three'] .refinery-canvas,
+.refinery-stage[data-renderer='three'] .refinery-svg {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.refinery-stage[data-renderer='three'] .refinery-io,
+.refinery-stage[data-renderer='three'] .refinery-pause {
+  z-index: 4;
+}
+
+.refinery-labels-3d {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.refinery-callout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  white-space: nowrap;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition:
+    color 220ms var(--ease-std),
+    opacity 240ms var(--ease-std);
+  will-change: transform, opacity;
+}
+
+.refinery-callout.is-left {
+  translate: calc(-100% - 8px) -50%;
+}
+
+.refinery-callout.is-right {
+  translate: 8px -50%;
+}
+
+.refinery-callout[data-active='true'] {
+  color: var(--ink);
+}
+
+.refinery-callout[data-dimmed='true'] {
+  opacity: 0.28 !important;
+}
+
+.legend-item[data-active='true'] {
+  background: var(--surface-hover);
+}
+
+.legend-swatch {
+  transition: transform 260ms var(--ease-expo);
+}
+
+.legend-item:hover .legend-swatch,
+.legend-item[data-active='true'] .legend-swatch,
+.legend-item[aria-pressed='true'] .legend-swatch {
+  transform: scale(1.22);
+}
+
+@media (max-width: 480px) {
+  .refinery-callout {
+    font-size: 12px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. RIDEAU DE TRANSITION DE PAGE AVEC NOM DE LA VUE SÉLECTIONNÉE
+   -------------------------------------------------------------------------- */
+
+.page-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  pointer-events: none;
+  visibility: hidden;
+  overflow: hidden;
+}
+
+.page-transition.is-active {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.pt-curtain {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--band-dark);
+  color: var(--band-dark-ink);
+  border-top: 1px solid var(--band-dark-rule);
+  border-bottom: 1px solid var(--band-dark-rule);
+  will-change: transform;
+}
+
+.pt-edge-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.pt-bar-seg {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.pt-bar-seg.is-bronze {
+  background: #cb7f57;
+}
+
+.pt-bar-seg.is-silver {
+  background: #8fa8c5;
+}
+
+.pt-bar-seg.is-gold {
+  background: #dab058;
+}
+
+.pt-stage {
+  width: 100%;
+  max-width: min(92vw, 940px);
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.pt-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pt-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.pt-mark-svg {
+  width: 28px;
+  height: 28px;
+}
+
+.pt-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.pt-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--band-dark-mute);
+}
+
+.pt-title-mask {
+  padding-top: 0.04em;
+  padding-bottom: 0.1em;
+}
+
+.pt-title {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--band-dark-ink);
+  text-wrap: balance;
+}
+
+.pt-sub-mask {
+  padding-bottom: 0.08em;
+}
+
+.pt-sub {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: clamp(14.5px, 1.5vw, 17px);
+  font-weight: 500;
+  color: var(--band-dark-mute);
+  letter-spacing: 0.01em;
+}
+
+@media (max-width: 520px) {
+  .pt-stage {
+    gap: 10px;
+  }
+
+  .pt-head {
+    gap: 9px;
+  }
+
+  .pt-mark,
+  .pt-mark-svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .pt-eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. MICRO-ERGONOMIE & MASQUES TYPOGRAPHIQUES
+   -------------------------------------------------------------------------- */
+
+.motion-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.07em;
+  margin-bottom: -0.07em;
+}
+
+.motion-line {
+  display: block;
+  will-change: transform, opacity;
+}
+
+/* Perspective douce pour le tilt tactile retenu des études de cas */
+.case-tile {
+  perspective: 960px;
+}
+
+.case-surface {
+  transform-style: preserve-3d;
+}
+
+/* Glissement directionnel sur la pagination Précédent / Suivant */
+.pager-dir svg {
+  transition: transform 240ms var(--ease-expo);
+}
+
+.pager-link.is-prev:hover .pager-dir svg {
+  transform: translateX(-4px);
+}
+
+.pager-link.is-next:hover .pager-dir svg {
+  transform: translateX(4px);
+}
+
+/* Retour tactile net sur les boutons de filtre */
+.filter-btn {
+  transition:
+    background-color 180ms var(--ease-std),
+    color 180ms var(--ease-std),
+    box-shadow 180ms var(--ease-std),
+    transform 160ms var(--ease-expo);
+}
+
+.filter-btn:active {
+  transform: scale(0.97);
+}
+
+.toolbox-jump-slot:empty {
+  display: none;
+}
+
+/* Intro du pipeline d'architecture : pas de transition CSS concurrente à GSAP */
+.arch-pipeline.is-revealing .arch-step-pill,
+.arch-pipeline.is-revealing .arch-tier,
+.arch-pipeline.is-revealing .arch-tier * {
+  transition: none !important;
+}

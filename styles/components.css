@@ -875,13 +875,6 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .case-bento.motion-armed .case-tile {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* --------------------------------------------------------------------------
    3. VUE ÉTUDE DE CAS — ARCHITECTURE ÉDITORIALE OUVERTE
    -------------------------------------------------------------------------- */
