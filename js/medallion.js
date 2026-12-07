@@ -3,11 +3,20 @@
    - Particules Canvas légères, adaptées au DPR et au thème clair/sombre.
    - Rejets isolés à droite vers l'éclat détaché de la strate Silver.
    - Bouton Pause/Lecture accessible + mise en pause hors écran / onglet caché.
-   - Respect strict de prefers-reduced-motion (rendu statique propre).
    ========================================================================== */
 
 window.PORTFOLIO_MEDALLION = (function () {
   let teardownCurrent = null;
+
+  function unmount() {
+    if (window.PORTFOLIO_LOGO3D) {
+      window.PORTFOLIO_LOGO3D.unmount();
+    }
+    if (teardownCurrent) {
+      teardownCurrent();
+      teardownCurrent = null;
+    }
+  }
 
   function readColors() {
     const style = getComputedStyle(document.documentElement);
@@ -21,9 +30,11 @@ window.PORTFOLIO_MEDALLION = (function () {
   }
 
   function mount(siteUi) {
-    if (teardownCurrent) {
-      teardownCurrent();
-      teardownCurrent = null;
+    unmount();
+
+    /* Priorité au rendu 3D Three.js du logo Strates Médaillon, repli 2D automatique si WebGL absent */
+    if (window.PORTFOLIO_LOGO3D && window.PORTFOLIO_LOGO3D.mount(siteUi)) {
+      return;
     }
 
     const stage = document.getElementById('refinery-stage');
@@ -242,5 +253,5 @@ window.PORTFOLIO_MEDALLION = (function () {
     };
   }
 
-  return { mount };
+  return { mount, unmount };
 })();
