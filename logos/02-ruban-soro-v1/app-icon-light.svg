@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Eméric Soro — Ruban Soro (v1) (Icône claire)</title>
+  <rect width="256" height="256" fill="#FAF9F5"/>
+  <g id="symbol" transform="translate(35.8 35.8) scale(0.7)">
+    <path d="M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z" fill="#191A1F"/>
+    <path d="M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z" fill="#B46642"/>
+  </g>
+</svg>

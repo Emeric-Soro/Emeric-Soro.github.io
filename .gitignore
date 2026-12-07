@@ -1,0 +1,9 @@
+# IDE & éditeurs
+.idea/
+.vscode/
+*.iml
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr" data-surface="frost">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eméric Soro | 2 Finalistes d'Identité Visuelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+<style>
+  :root {
+    --page-bg: #F4F5F8;
+    --card-bg: #FFFFFF;
+    --stage-bg: #FAF9F5;
+    --ink: #141A2E;
+    --mute: #556079;
+    --line: rgba(20, 26, 46, 0.10);
+    --line-strong: rgba(20, 26, 46, 0.18);
+    --pill-bg: rgba(20, 26, 46, 0.055);
+    --pill-active-bg: #141A2E;
+    --pill-active-fg: #FAF9F5;
+    --shadow: 0 20px 44px -28px rgba(20, 26, 46, 0.16);
+    --stage-size: 136px;
+  }
+  html[data-surface="paper"] {
+    --page-bg: #FAF9F5;
+    --card-bg: #FFFFFF;
+    --stage-bg: #F3F1E9;
+    --ink: #141413;
+    --mute: #5E5C55;
+    --line: rgba(20, 20, 19, 0.10);
+    --line-strong: rgba(20, 20, 19, 0.20);
+    --pill-bg: rgba(20, 20, 19, 0.055);
+    --pill-active-bg: #141413;
+    --pill-active-fg: #FAF9F5;
+  }
+  html[data-surface="midnight"] {
+    --page-bg: #0E1326;
+    --card-bg: #141B32;
+    --stage-bg: #19223D;
+    --ink: #EEF1F8;
+    --mute: #9BA6C2;
+    --line: rgba(238, 241, 248, 0.11);
+    --line-strong: rgba(238, 241, 248, 0.22);
+    --pill-bg: rgba(238, 241, 248, 0.08);
+    --pill-active-bg: #EEF1F8;
+    --pill-active-fg: #10142A;
+    --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.65);
+  }
+  html[data-surface="obsidian"] {
+    --page-bg: #141413;
+    --card-bg: #1C1C1A;
+    --stage-bg: #232320;
+    --ink: #FAF9F5;
+    --mute: #A8A59C;
+    --line: rgba(250, 249, 245, 0.11);
+    --line-strong: rgba(250, 249, 245, 0.22);
+    --pill-bg: rgba(250, 249, 245, 0.08);
+    --pill-active-bg: #FAF9F5;
+    --pill-active-fg: #141413;
+    --shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.72);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--page-bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 44px clamp(18px, 4vw, 44px) 84px;
+  }
+
+  /* Header */
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px 36px;
+    padding-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--mute);
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-family: 'Syne', 'Instrument Sans', sans-serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+  .subtitle {
+    margin-top: 10px;
+    max-width: 58ch;
+    color: var(--mute);
+    font-size: 15px;
+  }
+
+  /* Live Portfolio Navbar Preview */
+  .nav-preview {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px 8px 9px;
+    border-radius: 999px;
+    background: var(--card-bg);
+    border: 1px solid var(--line-strong);
+    box-shadow: var(--shadow);
+    flex: none;
+  }
+  .nav-preview-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .nav-preview-icon svg { width: 100%; height: 100%; display: block; }
+  .nav-preview-meta {
+    display: flex;
+    flex-direction: column;
+    padding-right: 4px;
+  }
+  .nav-preview-meta strong {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+  .nav-preview-meta span {
+    font-size: 12px;
+    color: var(--mute);
+  }
+
+  /* Toolbar */
+  .toolbar {
+    position: sticky;
+    top: 14px;
+    z-index: 20;
+    margin: 24px 0 32px;
+    padding: 11px 16px;
+    border-radius: 18px;
+    background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .ctrl-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mute);
+    margin-right: 2px;
+  }
+  .seg {
+    display: inline-flex;
+    background: var(--pill-bg);
+    padding: 3px;
+    border-radius: 999px;
+    gap: 2px;
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: 500 13px/1 'Instrument Sans', sans-serif;
+    padding: 8px 13px;
+    min-height: 32px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .seg button:hover {
+    background: var(--line);
+  }
+  .seg button[aria-pressed="true"] {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+  }
+  .seg button:focus-visible, .dl-btn:focus-visible, .swatch-btn:focus-visible, .pin-btn:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s ease;
+  }
+  .card:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+  .card.selected {
+    border-color: var(--ink);
+  }
+
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .card-id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .num {
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding: 5px 9px;
+    border-radius: 9px;
+    background: var(--pill-bg);
+    color: var(--mute);
+  }
+  .card h2 {
+    font-family: 'Syne', 'Instrument Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .card-type {
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 2px;
+  }
+  .pin-btn {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--mute);
+    font: 500 12px/1 'Instrument Sans', sans-serif;
+    padding: 7px 12px;
+    min-height: 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    flex: none;
+  }
+  .pin-btn:hover, .card.selected .pin-btn {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    border-color: transparent;
+  }
+
+  /* Visual stage */
+  .stage-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 128px;
+    gap: 14px;
+    align-items: stretch;
+  }
+  @media (max-width: 520px) {
+    .stage-row { grid-template-columns: minmax(0, 1fr); }
+  }
+  .stage {
+    min-height: 204px;
+    border-radius: 18px;
+    background: var(--stage-bg);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    transition: background-color 0.25s ease;
+  }
+  .stage-mark {
+    width: var(--stage-size);
+    height: var(--stage-size);
+    transition: width 0.22s ease, height 0.22s ease;
+  }
+  .stage-mark.is-tile {
+    border-radius: 22.5%;
+    overflow: hidden;
+    box-shadow: 0 14px 30px -14px rgba(10, 14, 28, 0.42);
+  }
+  .stage-mark svg { width: 100%; height: 100%; display: block; }
+
+  .mini-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .mini-tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .mini-tile {
+    aspect-ratio: 1;
+    border-radius: 22.5%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .mini-tile svg { width: 100%; height: 100%; display: block; }
+  .scale-strip {
+    flex: 1;
+    border-radius: 14px;
+    background: var(--stage-bg);
+    border: 1px solid var(--line);
+    padding: 10px 8px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+  }
+  .scale-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .scale-item span {
+    font-size: 10px;
+    color: var(--mute);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  }
+  .s32 svg { width: 32px; height: 32px; display: block; }
+  .s16 svg { width: 16px; height: 16px; display: block; }
+
+  .idea {
+    font-size: 14px;
+    color: var(--mute);
+    line-height: 1.55;
+  }
+
+  /* Swatches & Downloads */
+  .foot-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    margin-top: auto;
+  }
+  .swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    border: 1px solid transparent;
+    color: var(--ink);
+    font: 500 12px/1 ui-monospace, SFMono-Regular, Consolas, monospace;
+    cursor: pointer;
+  }
+  .swatch-btn:hover { border-color: var(--line-strong); }
+  .swatch-btn i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid rgba(128,128,128,0.28);
+    display: inline-block;
+  }
+  .dls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dl-btn {
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line-strong);
+    background: transparent;
+  }
+  .dl-btn:hover {
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    border-color: transparent;
+  }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13px;
+    color: var(--mute);
+  }
+  footer a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translate(-50%, 16px);
+    background: var(--pill-active-bg);
+    color: var(--pill-active-fg);
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow">Identité Visuelle · Data Engineering &amp; BI</p>
+      <h1>Eméric Soro — 2 finalistes</h1>
+      <p class="subtitle">Les deux pistes retenues (Strates Médaillon &amp; Ruban Soro v1) aux palettes minérales sobres, auditées 100/100 en géométrie pure et adaptées aux modes clair et sombre.</p>
+    </div>
+    <div class="nav-preview" aria-label="Aperçu barre de navigation">
+      <div class="nav-preview-icon" id="navIcon"></div>
+      <div class="nav-preview-meta">
+        <strong>Eméric Soro</strong>
+        <span id="navLabel">01 · Strates Médaillon</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="toolbar" aria-label="Contrôles d'aperçu">
+    <div class="ctrl-group">
+      <span class="ctrl-label">Surface</span>
+      <div class="seg" role="group" aria-label="Fond de surface" id="surfaceSeg">
+        <button type="button" data-surface="frost" aria-pressed="true">Givre</button>
+        <button type="button" data-surface="paper" aria-pressed="false">Papier</button>
+        <button type="button" data-surface="midnight" aria-pressed="false">Nuit</button>
+        <button type="button" data-surface="obsidian" aria-pressed="false">Obsidienne</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Version</span>
+      <div class="seg" role="group" aria-label="Variante affichée" id="modeSeg">
+        <button type="button" data-mode="color" aria-pressed="true">Couleur</button>
+        <button type="button" data-mode="iconDark" aria-pressed="false">Icône sombre</button>
+        <button type="button" data-mode="iconLight" aria-pressed="false">Icône claire</button>
+        <button type="button" data-mode="mono" aria-pressed="false">Monochrome</button>
+      </div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Taille</span>
+      <div class="seg" role="group" aria-label="Échelle de prévisualisation" id="sizeSeg">
+        <button type="button" data-size="16" aria-pressed="false">16</button>
+        <button type="button" data-size="32" aria-pressed="false">32</button>
+        <button type="button" data-size="64" aria-pressed="false">64</button>
+        <button type="button" data-size="136" aria-pressed="true">136</button>
+        <button type="button" data-size="172" aria-pressed="false">172</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>
+    <span>10 fichiers SVG + 2 aperçus PNG 512 px rangés dans <code>01-strates-medaillon/</code> et <code>02-ruban-soro-v1/</code></span>
+    <span>Voir aussi : <a href="BRAND-SYNTHESIS.md">BRAND-SYNTHESIS.md</a> · <a href="overview-2-finalistes.png">Planche contact PNG</a></span>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const LOGOS = [{"slug": "01-strates-medaillon", "num": "01", "name": "Strates Médaillon", "type": "Symbole architectural isométrique", "tagline": "Bronze, Silver, Gold — et le rejet isolé", "idea": "Trois strates isométriques à 30° séparées par des canaux d'air francs ; l'éclat détaché sur l'aile droite matérialise les lignes rejetées mises de côté.", "palette": [{"role": "Bronze mat", "hex": "#B36A44", "contrast_on_light": 3.94, "contrast_on_dark": 4.16}, {"role": "Acier givré", "hex": "#647E9C", "contrast_on_light": 3.98, "contrast_on_dark": 4.11}, {"role": "Laiton doré", "hex": "#C49A42", "contrast_on_light": 2.48, "contrast_on_dark": 6.61}], "tile_dark": "#131829", "tile_light": "#F4F5F8", "svgs": {"colorLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon<\/title>\n  <g id=\"symbol\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#B36A44\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#647E9C\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#647E9C\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#C49A42\"/>\n  <\/g>\n<\/svg>\n", "colorDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon (Icône sombre)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#CB7F57\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#8FA8C5\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#8FA8C5\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#DAB058\"/>\n  <\/g>\n<\/svg>\n", "monoDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon (Monochrome foncé)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#141A2E\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#141A2E\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#141A2E\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#141A2E\"/>\n  <\/g>\n<\/svg>\n", "monoLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon (Monochrome clair)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#FAF9F5\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#FAF9F5\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#FAF9F5\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#FAF9F5\"/>\n  <\/g>\n<\/svg>\n", "iconDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon (Icône sombre)<\/title>\n  <rect width=\"256\" height=\"256\" fill=\"#131829\"/>\n  <g id=\"symbol\" transform=\"translate(35.8 35.8) scale(0.7)\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#CB7F57\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#8FA8C5\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#8FA8C5\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#DAB058\"/>\n  <\/g>\n<\/svg>\n", "iconLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Strates Médaillon (Icône claire)<\/title>\n  <rect width=\"256\" height=\"256\" fill=\"#F4F5F8\"/>\n  <g id=\"symbol\" transform=\"translate(35.8 35.8) scale(0.7)\">\n    <path d=\"M122.8 38.2 Q128 35.2 133.2 38.2 L210.8 83 Q216 86 210.8 89 L133.2 133.8 Q128 136.8 122.8 133.8 L45.2 89 Q40 86 45.2 83 Z\" fill=\"#B36A44\"/>\n    <path d=\"M40 106 Q40 101 44.3 103.5 L124.1 149.6 Q128 151.8 131.9 149.6 L165 130.5 Q168 128.7 168 132.2 L168 150.2 Q168 153.7 165 155.5 L132.3 174.3 Q128 176.8 123.7 174.3 L44.3 128.5 Q40 126 40 121 Z\" fill=\"#647E9C\"/>\n    <path d=\"M184 123 Q184 119.5 187 117.7 L213 102.8 Q216 101 216 104.5 L216 122.5 Q216 126 213 127.8 L187 142.7 Q184 144.5 184 141 Z\" fill=\"#647E9C\"/>\n    <path d=\"M40 146 Q40 141 44.3 143.5 L124.1 189.6 Q128 191.8 131.9 189.6 L211.7 143.5 Q216 141 216 146 L216 161 Q216 166 211.7 168.5 L133.2 213.8 Q128 216.8 122.8 213.8 L44.3 168.5 Q40 166 40 161 Z\" fill=\"#C49A42\"/>\n  <\/g>\n<\/svg>\n"}}, {"slug": "02-ruban-soro-v1", "num": "02", "name": "Ruban Soro (v1)", "type": "Lettre-symbole S en double boucle", "tagline": "Deux flux parallèles en symétrie centrale formant un S", "idea": "Deux boucles jumelles en symétrie centrale à 180° séparées par un canal horizontal net évoquent un S architectural, le double sens d'un pipeline ETL et la boucle DataLoop.", "palette": [{"role": "Charbon", "hex": "#191A1F", "contrast_on_light": 16.49, "contrast_on_dark": 1.01}, {"role": "Terracotta minérale", "hex": "#B46642", "contrast_on_light": 4.05, "contrast_on_dark": 4.04}], "tile_dark": "#151518", "tile_light": "#FAF9F5", "svgs": {"colorLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#191A1F\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#B46642\"/>\n  <\/g>\n<\/svg>\n", "colorDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1) (Icône sombre)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#F0EFEA\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#CC7E58\"/>\n  <\/g>\n<\/svg>\n", "monoDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1) (Monochrome foncé)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#141A2E\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#141A2E\"/>\n  <\/g>\n<\/svg>\n", "monoLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1) (Monochrome clair)<\/title>\n  <g id=\"symbol\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#FAF9F5\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#FAF9F5\"/>\n  <\/g>\n<\/svg>\n", "iconDark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1) (Icône sombre)<\/title>\n  <rect width=\"256\" height=\"256\" fill=\"#151518\"/>\n  <g id=\"symbol\" transform=\"translate(35.8 35.8) scale(0.7)\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#F0EFEA\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#CC7E58\"/>\n  <\/g>\n<\/svg>\n", "iconLight": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" role=\"img\" aria-labelledby=\"title\">\n  <title id=\"title\">Eméric Soro — Ruban Soro (v1) (Icône claire)<\/title>\n  <rect width=\"256\" height=\"256\" fill=\"#FAF9F5\"/>\n  <g id=\"symbol\" transform=\"translate(35.8 35.8) scale(0.7)\">\n    <path d=\"M100 32 H192 Q198 32 198 38 V56 Q198 62 192 62 H100 A15 15 0 0 0 100 92 H162 Q168 92 168 98 V116 Q168 122 162 122 H100 A45 45 0 0 1 100 32 Z\" fill=\"#191A1F\"/>\n    <path d=\"M156 224 H64 Q58 224 58 218 V200 Q58 194 64 194 H156 A15 15 0 0 0 156 164 H94 Q88 164 88 158 V140 Q88 134 94 134 H156 A45 45 0 0 1 156 224 Z\" fill=\"#B46642\"/>\n  <\/g>\n<\/svg>\n"}}];
+
+let currentSurface = 'frost';
+let currentMode = 'color';
+let pinnedSlug = LOGOS[0].slug;
+
+const isDarkSurface = () => currentSurface === 'midnight' || currentSurface === 'obsidian';
+
+function getMarkSvg(item, mode) {
+  if (mode === 'mono') return isDarkSurface() ? item.svgs.monoLight : item.svgs.monoDark;
+  if (mode === 'color') return isDarkSurface() ? item.svgs.colorDark : item.svgs.colorLight;
+  return item.svgs[mode];
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._id);
+  showToast._id = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function renderNavPreview() {
+  const item = LOGOS.find(l => l.slug === pinnedSlug) || LOGOS[0];
+  document.getElementById('navIcon').innerHTML = isDarkSurface() ? item.svgs.iconDark : item.svgs.iconLight;
+  document.getElementById('navLabel').textContent = `${item.num} · ${item.name}`;
+}
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  const isTile = currentMode === 'iconDark' || currentMode === 'iconLight';
+
+  for (const item of LOGOS) {
+    const card = document.createElement('article');
+    card.className = 'card' + (item.slug === pinnedSlug ? ' selected' : '');
+
+    const swatchesHtml = item.palette.map(p =>
+      `<button type="button" class="swatch-btn" data-hex="${p.hex}" title="${p.role} — contraste sur papier clair ${p.contrast_on_light}:1, sur nuit ${p.contrast_on_dark}:1">` +
+      `<i style="background:${p.hex}"></i>${p.hex}</button>`
+    ).join('');
+
+    const smallSvg = currentMode === 'mono'
+      ? (isDarkSurface() ? item.svgs.monoLight : item.svgs.monoDark)
+      : (isDarkSurface() ? item.svgs.colorDark : item.svgs.colorLight);
+
+    card.innerHTML = `
+      <div class="card-head">
+        <div class="card-id">
+          <span class="num">${item.num}</span>
+          <div>
+            <h2>${item.name}</h2>
+            <p class="card-type">${item.type}</p>
+          </div>
+        </div>
+        <button type="button" class="pin-btn" data-pin="${item.slug}">
+          ${item.slug === pinnedSlug ? 'Aperçu actif' : 'Tester en header'}
+        </button>
+      </div>
+      <div class="stage-row">
+        <div class="stage">
+          <div class="stage-mark ${isTile ? 'is-tile' : ''}">${getMarkSvg(item, currentMode)}</div>
+        </div>
+        <div class="mini-col">
+          <div class="mini-tiles">
+            <div class="mini-tile" title="App icon sombre">${item.svgs.iconDark}</div>
+            <div class="mini-tile" title="App icon claire">${item.svgs.iconLight}</div>
+          </div>
+          <div class="scale-strip" aria-label="Test petite taille">
+            <div class="scale-item s32">${smallSvg}<span>32</span></div>
+            <div class="scale-item s16">${smallSvg}<span>16</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="idea">${item.idea}</p>
+      <div class="foot-row">
+        <div class="swatches">${swatchesHtml}</div>
+        <div class="dls">
+          <a class="dl-btn" href="${item.slug}/symbol.svg" download="${item.slug}-symbol.svg">SVG</a>
+          <a class="dl-btn" href="${item.slug}/app-icon-dark.svg" download="${item.slug}-icon-dark.svg">Icône</a>
+          <a class="dl-btn" href="${item.slug}/preview-512.png" download="${item.slug}-512.png">PNG</a>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  }
+  renderNavPreview();
+}
+
+document.getElementById('surfaceSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-surface]');
+  if (!btn) return;
+  currentSurface = btn.dataset.surface;
+  document.documentElement.dataset.surface = currentSurface;
+  for (const b of document.querySelectorAll('#surfaceSeg button')) {
+    b.setAttribute('aria-pressed', String(b === btn));
+  }
+  renderGrid();
+});
+
+document.getElementById('modeSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-mode]');
+  if (!btn) return;
+  currentMode = btn.dataset.mode;
+  for (const b of document.querySelectorAll('#modeSeg button')) {
+    b.setAttribute('aria-pressed', String(b === btn));
+  }
+  renderGrid();
+});
+
+document.getElementById('sizeSeg').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-size]');
+  if (!btn) return;
+  document.documentElement.style.setProperty('--stage-size', btn.dataset.size + 'px');
+  for (const b of document.querySelectorAll('#sizeSeg button')) {
+    b.setAttribute('aria-pressed', String(b === btn));
+  }
+});
+
+document.getElementById('grid').addEventListener('click', async e => {
+  const sw = e.target.closest('.swatch-btn');
+  if (sw) {
+    try {
+      await navigator.clipboard.writeText(sw.dataset.hex);
+      showToast(`Couleur ${sw.dataset.hex} copiée`);
+    } catch {
+      showToast(sw.dataset.hex);
+    }
+    return;
+  }
+  const pin = e.target.closest('.pin-btn');
+  if (pin) {
+    pinnedSlug = pin.dataset.pin;
+    renderGrid();
+  }
+});
+
+renderGrid();
+</script>
+</body>
+</html>

@@ -1,0 +1,530 @@
+/* ==========================================================================
+   BANDEROLE DE DISPONIBILITÉ + NAVBAR ANIMÉE RÉTRACTABLE EN LARGEUR + TIROIR
+   - Banderole fine tout en haut du document : sort naturellement au défilement.
+   - Navbar pilotée par interpolation amortie fluide (js/app.js) : rétractation
+     continue en largeur, hauteur, rayon et ombre sans aucun saut instantané.
+   ========================================================================== */
+
+.avail-banner {
+  position: relative;
+  z-index: 85;
+  background: var(--banner-bg);
+  color: var(--banner-ink);
+  border-bottom: 1px solid var(--banner-rule);
+}
+
+.avail-banner-inner {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 7px var(--gutter);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: left;
+  transition: background-color 180ms var(--ease-std);
+}
+
+.avail-banner-lead {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.avail-banner-text {
+  font-weight: 600;
+  color: var(--banner-ink);
+}
+
+.avail-banner-sep {
+  width: 1px;
+  height: 13px;
+  background: var(--banner-rule);
+  flex-shrink: 0;
+}
+
+.avail-banner-loc {
+  color: var(--banner-mute);
+  font-weight: 400;
+}
+
+.avail-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34c28d;
+  box-shadow: 0 0 0 3px rgba(52, 194, 141, 0.22);
+  flex-shrink: 0;
+}
+
+.avail-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(155, 200, 236, 0.14);
+  color: var(--banner-accent);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition:
+    background-color 180ms var(--ease-std),
+    color 180ms var(--ease-std);
+}
+
+.avail-banner-inner:hover .avail-banner-cta {
+  background: rgba(155, 200, 236, 0.24);
+  color: #ffffff;
+}
+
+.avail-banner-cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 220ms var(--ease-expo);
+}
+
+.avail-banner-inner:hover .avail-banner-cta svg {
+  transform: translateX(3px);
+}
+
+@media (max-width: 960px) {
+  .avail-banner-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'lead lead'
+      'loc cta';
+    align-items: center;
+    gap: 6px 12px;
+    padding: 10px var(--gutter);
+  }
+
+  .avail-banner-lead {
+    grid-area: lead;
+    align-items: center;
+  }
+
+  .avail-banner-sep {
+    display: none;
+  }
+
+  .avail-banner-loc {
+    grid-area: loc;
+    padding-left: 17px;
+    font-size: 12.5px;
+    line-height: 1.3;
+  }
+
+  .avail-banner-cta {
+    grid-area: cta;
+    justify-self: end;
+    padding: 6px 12px;
+    font-size: 12.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avail-banner-inner {
+    font-size: 12.5px;
+    line-height: 1.32;
+    padding: 9px var(--gutter);
+    gap: 7px 10px;
+  }
+
+  .avail-banner-loc {
+    font-size: 12px;
+  }
+
+  .avail-banner-cta {
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .avail-banner-loc {
+    padding-left: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR FLUIDE RÉTRACTABLE (variables pilotées en continu par js/app.js)
+   -------------------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  contain: layout style;
+}
+
+.nav-shell {
+  --nav-w: 100%;
+  --nav-h-cur: var(--nav-h);
+  --nav-pl: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  --nav-pr: max(var(--gutter), calc((100vw - var(--container)) / 2));
+  --nav-y: 40px;
+  --nav-radius: 0px;
+  --nav-float: 0;
+  --nav-brand-w: 148px;
+  --nav-brand-o: 1;
+  --nav-brand-gap: 10px;
+  --nav-ctx-w: 0px;
+  --nav-ctx-o: 0;
+  --nav-menu-lbl-w: 46px;
+  --nav-menu-lbl-o: 1;
+  --nav-menu-gap: 8px;
+
+  position: relative;
+  pointer-events: auto;
+  width: var(--nav-w);
+  height: var(--nav-h-cur);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: var(--nav-pl);
+  padding-right: var(--nav-pr);
+  border-radius: var(--nav-radius);
+  transform: translate3d(0, var(--nav-y), 0);
+  background: var(--bg);
+  will-change: transform, width;
+}
+
+/* Filet bas en haut de page : s'efface en douceur au fur et à mesure */
+.nav-shell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--rule);
+  opacity: calc(1 - var(--nav-float));
+  pointer-events: none;
+}
+
+/* Ombre + contour flottant : montent progressivement avec le scroll */
+.nav-shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-float), inset 0 0 0 1px var(--rule);
+  opacity: var(--nav-float);
+  pointer-events: none;
+}
+
+.site-header[data-scrolled='true'] .nav-shell {
+  background: var(--surface-elevated);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* Marque : symbole Strates Médaillon + nom replié fluidement */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nav-brand-gap);
+  min-height: 44px;
+  padding: 4px 6px 4px 2px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  transition: transform 280ms var(--ease-expo);
+}
+
+.nav-brand:hover .nav-mark {
+  transform: scale(1.06);
+}
+
+.nav-brand-text {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  max-width: var(--nav-brand-w);
+  opacity: var(--nav-brand-o);
+  overflow: hidden;
+}
+
+/* Contexte compact visible uniquement sur mobile quand la barre est rétractée */
+.nav-mobile-context {
+  display: none;
+}
+
+/* Liens desktop */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 180ms var(--ease-std),
+    background-color 180ms var(--ease-std);
+}
+
+.nav-link:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.nav-link.is-contact {
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  padding: 0 18px;
+  margin-left: 6px;
+  min-height: 44px;
+}
+
+.nav-link.is-contact:hover {
+  background: var(--btn-bg-hover);
+  color: var(--btn-fg);
+}
+
+/* Outils droite (thème + menu mobile) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-2);
+  transition:
+    color 180ms var(--ease-std),
+    background-color 180ms var(--ease-std);
+}
+
+.icon-btn:hover {
+  color: var(--ink);
+  background: var(--surface-hover);
+}
+
+.icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.nav-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nav-menu-gap);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background-color 180ms var(--ease-std);
+}
+
+.nav-menu-btn:hover {
+  background: var(--surface-hover);
+}
+
+.nav-menu-btn-label {
+  display: inline-block;
+  max-width: var(--nav-menu-lbl-w);
+  opacity: var(--nav-menu-lbl-o);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.nav-menu-btn svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .nav-shell {
+    gap: 6px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+
+  .nav-mobile-context {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: var(--nav-ctx-w);
+    opacity: var(--nav-ctx-o);
+  }
+}
+
+/* ==========================================================================
+   TIROIR DE NAVIGATION MOBILE (accessible, tactile, sans surcharge)
+   ========================================================================== */
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(14, 19, 28, 0.48);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 260ms var(--ease-std);
+}
+
+.mobile-drawer-backdrop[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(100vw, 360px);
+  background: var(--bg);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  padding: 20px var(--gutter) 32px;
+  transform: translateX(100%);
+  transition: transform 340ms var(--ease-expo);
+  box-shadow: -16px 0 44px rgba(14, 19, 28, 0.25);
+  overflow-y: auto;
+}
+
+.mobile-drawer[data-open='true'] {
+  transform: translateX(0);
+}
+
+.mobile-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.mobile-drawer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mobile-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.mobile-drawer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--ink);
+  text-align: left;
+  width: 100%;
+}
+
+.mobile-drawer-link[aria-current='page'] {
+  color: var(--accent);
+}
+
+.mobile-drawer-link svg {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-3);
+}
+
+.mobile-drawer-foot {
+  margin-top: auto;
+  padding-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-drawer-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.mobile-drawer-email {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}

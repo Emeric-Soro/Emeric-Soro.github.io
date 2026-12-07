@@ -1,0 +1,262 @@
+/* ==========================================================================
+   DESIGN TOKENS — Atelier Minéral & Précision Architecturale
+   Palette claire par défaut (lisible en plein jour), mode sombre calibré.
+   Les métaux Bronze / Silver / Gold servent uniquement à la sémantique data.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg: #f5f6f8;
+  --surface-alt: #eceff4;
+  --surface-card: #ffffff;
+  --surface-card-stage: #f0f3f8;
+  --surface-inlay: #ffffff;
+  --surface-inlay-hover: #f9fafc;
+  --surface-flagship: #111826;
+  --surface-flagship-stage: #182235;
+  --surface-flagship-ink: #f2f5f9;
+  --surface-flagship-mute: #a6b4ca;
+  --surface-flagship-rule: rgba(242, 245, 249, 0.14);
+  --surface-hover: rgba(17, 24, 39, 0.04);
+  --surface-elevated: rgba(245, 246, 248, 0.9);
+  --shadow-card-hover: 0 18px 40px -22px rgba(16, 22, 34, 0.24), 0 4px 12px -4px rgba(16, 22, 34, 0.08);
+  --ease-card: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Encre & hiérarchie de texte (contrastes WCAG AA/AAA vérifiés) */
+  --ink: #111827;
+  --ink-2: #435064;
+  --ink-3: #57657a;
+
+  /* Filets structurels */
+  --rule: rgba(17, 24, 39, 0.13);
+  --rule-strong: rgba(17, 24, 39, 0.3);
+
+  /* Accent architectural (bleu acier technique, sans violet) */
+  --accent: #1d4e7a;
+  --accent-hover: #14395a;
+  --accent-soft: rgba(29, 78, 122, 0.09);
+
+  /* Boutons primaires */
+  --btn-bg: #111827;
+  --btn-bg-hover: #1f2b3f;
+  --btn-fg: #f5f6f8;
+
+  /* Banderole de disponibilité tout en haut */
+  --banner-bg: #101622;
+  --banner-ink: #f2f5f9;
+  --banner-mute: #b8c4d8;
+  --banner-accent: #9bc8ec;
+  --banner-rule: rgba(242, 245, 249, 0.12);
+
+  /* Bandeau sombre ancré (contact / conclusion) */
+  --band-dark: #101622;
+  --band-dark-2: #172031;
+  --band-dark-ink: #f2f5f9;
+  --band-dark-mute: #a6b4ca;
+  --band-dark-rule: rgba(242, 245, 249, 0.15);
+
+  /* Sémantique Médaillon (calibrée sur logos/BRAND-SYNTHESIS.md) */
+  --bronze: #b36a44;
+  --bronze-ink: #8b4926;
+  --bronze-soft: rgba(179, 106, 68, 0.11);
+
+  --silver: #647e9c;
+  --silver-ink: #3c5776;
+  --silver-soft: rgba(100, 126, 156, 0.12);
+
+  --gold: #c49a42;
+  --gold-ink: #7d5c14;
+  --gold-soft: rgba(196, 154, 66, 0.14);
+
+  --reject: #b03645;
+  --reject-ink: #962937;
+  --reject-soft: rgba(176, 54, 69, 0.1);
+
+  --live: #157a58;
+  --live-soft: rgba(21, 122, 88, 0.15);
+
+  /* Code inline */
+  --code-bg: rgba(17, 24, 39, 0.065);
+  --code-ink: #192438;
+  --refinery-dim: saturate(0.24) brightness(0.92);
+
+  /* Ombre maîtrisée (uniquement navbar flottante & tiroir mobile) */
+  --shadow-float: 0 12px 32px -14px rgba(16, 22, 34, 0.2), 0 2px 8px -2px rgba(16, 22, 34, 0.08);
+
+  /* Typographie */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Rythme & géométrie */
+  --container: 1160px;
+  --gutter: clamp(18px, 4vw, 48px);
+  --nav-h: 68px;
+  --nav-h-compact: 56px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Échelle d'espacement */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+
+  /* Courbes de mouvement */
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-std: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mode sombre explicite */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #0e131c;
+  --surface-alt: #151c29;
+  --surface-card: #141b28;
+  --surface-card-stage: #1a2334;
+  --surface-inlay: #1b2436;
+  --surface-inlay-hover: #222e44;
+  --surface-flagship: #182236;
+  --surface-flagship-stage: #1f2c45;
+  --surface-flagship-ink: #f2f5f9;
+  --surface-flagship-mute: #a3b2c8;
+  --surface-flagship-rule: rgba(238, 242, 248, 0.14);
+  --surface-hover: rgba(238, 242, 248, 0.048);
+  --surface-elevated: rgba(20, 27, 40, 0.9);
+  --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.65), 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+
+  --ink: #eef2f8;
+  --ink-2: #a3b2c8;
+  --ink-3: #899bb4;
+
+  --rule: rgba(238, 242, 248, 0.13);
+  --rule-strong: rgba(238, 242, 248, 0.3);
+
+  --accent: #7cb6e4;
+  --accent-hover: #a0ccf0;
+  --accent-soft: rgba(124, 182, 228, 0.13);
+
+  --btn-bg: #eef2f8;
+  --btn-bg-hover: #ffffff;
+  --btn-fg: #0e131c;
+
+  --banner-bg: #161f30;
+  --banner-ink: #eef2f8;
+  --banner-mute: #a3b2c8;
+  --banner-accent: #8dc3ec;
+  --banner-rule: rgba(238, 242, 248, 0.12);
+
+  --band-dark: #090c13;
+  --band-dark-2: #111826;
+  --band-dark-ink: #eef2f8;
+  --band-dark-mute: #99a9c2;
+  --band-dark-rule: rgba(238, 242, 248, 0.14);
+
+  --bronze: #cb7f57;
+  --bronze-ink: #e29d79;
+  --bronze-soft: rgba(203, 127, 87, 0.15);
+
+  --silver: #8fa8c5;
+  --silver-ink: #aec3dc;
+  --silver-soft: rgba(143, 168, 197, 0.15);
+
+  --gold: #dab058;
+  --gold-ink: #e8c578;
+  --gold-soft: rgba(218, 176, 88, 0.15);
+
+  --reject: #e47482;
+  --reject-ink: #f095a0;
+  --reject-soft: rgba(228, 116, 130, 0.15);
+
+  --live: #34c28d;
+  --live-soft: rgba(52, 194, 141, 0.18);
+
+  --code-bg: rgba(238, 242, 248, 0.09);
+  --code-ink: #dfe7f4;
+  --refinery-dim: saturate(0.28) brightness(0.58);
+
+  --shadow-float: 0 16px 38px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(238, 242, 248, 0.1);
+}
+
+/* Respecte la préférence système si aucun choix explicite n'est enregistré */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg: #0e131c;
+    --surface-alt: #151c29;
+    --surface-card: #141b28;
+    --surface-card-stage: #1a2334;
+    --surface-inlay: #1b2436;
+    --surface-inlay-hover: #222e44;
+    --surface-flagship: #182236;
+    --surface-flagship-stage: #1f2c45;
+    --surface-flagship-ink: #f2f5f9;
+    --surface-flagship-mute: #a3b2c8;
+    --surface-flagship-rule: rgba(238, 242, 248, 0.14);
+    --surface-hover: rgba(238, 242, 248, 0.048);
+    --surface-elevated: rgba(20, 27, 40, 0.9);
+    --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.65), 0 6px 16px -6px rgba(0, 0, 0, 0.35);
+
+    --ink: #eef2f8;
+    --ink-2: #a3b2c8;
+    --ink-3: #899bb4;
+
+    --rule: rgba(238, 242, 248, 0.13);
+    --rule-strong: rgba(238, 242, 248, 0.3);
+
+    --accent: #7cb6e4;
+    --accent-hover: #a0ccf0;
+    --accent-soft: rgba(124, 182, 228, 0.13);
+
+    --btn-bg: #eef2f8;
+    --btn-bg-hover: #ffffff;
+    --btn-fg: #0e131c;
+
+    --banner-bg: #161f30;
+    --banner-ink: #eef2f8;
+    --banner-mute: #a3b2c8;
+    --banner-accent: #8dc3ec;
+    --banner-rule: rgba(238, 242, 248, 0.12);
+
+    --band-dark: #090c13;
+    --band-dark-2: #111826;
+    --band-dark-ink: #eef2f8;
+    --band-dark-mute: #99a9c2;
+    --band-dark-rule: rgba(238, 242, 248, 0.14);
+
+    --bronze: #cb7f57;
+    --bronze-ink: #e29d79;
+    --bronze-soft: rgba(203, 127, 87, 0.15);
+
+    --silver: #8fa8c5;
+    --silver-ink: #aec3dc;
+    --silver-soft: rgba(143, 168, 197, 0.15);
+
+    --gold: #dab058;
+    --gold-ink: #e8c578;
+    --gold-soft: rgba(218, 176, 88, 0.15);
+
+    --reject: #e47482;
+    --reject-ink: #f095a0;
+    --reject-soft: rgba(228, 116, 130, 0.15);
+
+    --live: #34c28d;
+    --live-soft: rgba(52, 194, 141, 0.18);
+
+    --code-bg: rgba(238, 242, 248, 0.09);
+    --code-ink: #dfe7f4;
+    --refinery-dim: saturate(0.28) brightness(0.58);
+
+    --shadow-float: 0 16px 38px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(238, 242, 248, 0.1);
+  }
+}

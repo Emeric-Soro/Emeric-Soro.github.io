@@ -1,0 +1,487 @@
+/* ==========================================================================
+   LAYOUT ÉDITORIAL SANS CARDS — BANDES TONALES & GRILLE ARCHITECTURALE
+   Chaque section s'incruste directement dans la page, structurée par
+   l'échelle typographique, l'alignement et de simples filets horizontaux.
+   ========================================================================== */
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+main {
+  padding-top: var(--nav-h);
+  min-height: calc(100svh - 280px);
+}
+
+@media (max-width: 767px) {
+  main {
+    padding-top: 60px;
+  }
+}
+
+/* Transition sobre et rapide entre vues (sans rideau flouté bloquant) */
+.view-stage {
+  animation: view-enter 220ms var(--ease-expo) both;
+}
+
+@keyframes view-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Bandes plein cadre : alternance tonale sans aucune boîte */
+.band {
+  padding-block: clamp(56px, 7.5vw, 96px);
+}
+
+.band-alt {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.band-compact {
+  padding-block: clamp(44px, 5.5vw, 72px);
+}
+
+/* En-tête de section éditorial */
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42ch);
+  gap: 14px 48px;
+  align-items: end;
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.section-head h2 {
+  font-size: clamp(30px, 4.2vw, 48px);
+  letter-spacing: -0.03em;
+}
+
+.section-head p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+@media (max-width: 820px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ==========================================================================
+   HERO ACCUEIL — THÈSE DIRECTE + RAFFINERIE INCRUSTÉE AU CANVAS
+   ========================================================================== */
+
+.hero-band {
+  padding-top: clamp(36px, 5vw, 68px);
+  padding-bottom: clamp(56px, 7vw, 88px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 36px clamp(32px, 5vw, 72px);
+  align-items: center;
+}
+
+.status-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+
+.status-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: 0 0 0 4px var(--live-soft);
+  flex-shrink: 0;
+}
+
+.hero-name {
+  font-size: clamp(50px, 7.6vw, 88px);
+  font-weight: 800;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin-bottom: 24px;
+}
+
+.hero-name span {
+  display: block;
+}
+
+.hero-lead {
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.52;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero-where {
+  margin-top: 18px;
+  font-size: 15px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 960px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   MA FAÇON DE TRAVAILLER — GRILLE OUVERTE SANS CARDS SUR BANDE TONALE
+   ========================================================================== */
+
+.method-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 32px clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.method-sticky h2 {
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -0.03em;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 40px;
+}
+
+.method-item {
+  padding-block: 24px;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.method-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.method-item h3 {
+  font-size: 20px;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.method-item p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+@media (max-width: 960px) {
+  .method-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 620px) {
+  .method-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   BANDEAU LABO (ACCUEIL) — OUVERT SANS BOÎTE
+   ========================================================================== */
+
+.teaser-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 24px 48px;
+  align-items: center;
+}
+
+.teaser-row h2 {
+  font-size: clamp(28px, 3.8vw, 42px);
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+
+.teaser-row p {
+  max-width: 60ch;
+  font-size: 17px;
+  color: var(--ink-2);
+}
+
+@media (max-width: 720px) {
+  .teaser-row {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .teaser-row .btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   EN-TÊTES DE PAGES SECONDAIRES (LABO & PARCOURS)
+   ========================================================================== */
+
+.page-header {
+  padding-top: clamp(36px, 5vw, 68px);
+  padding-bottom: clamp(32px, 4vw, 52px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.page-header-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 50ch);
+  gap: 18px 48px;
+  align-items: end;
+}
+
+.page-header h1 {
+  font-size: clamp(44px, 7vw, 76px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.page-header p {
+  font-size: clamp(18px, 1.7vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+@media (max-width: 820px) {
+  .page-header-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   PIED DE PAGE CONTACT — BANDE PLEIN CADRE ENCRE SOMBRE
+   ========================================================================== */
+
+.site-footer {
+  background: var(--band-dark);
+  color: var(--band-dark-ink);
+  padding-top: clamp(56px, 7.5vw, 96px);
+  padding-bottom: 32px;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 36px clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.contact-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-brand-mark {
+  width: 38px;
+  height: 38px;
+}
+
+/* Rappel discret de disponibilité (études de cas, parcours, pied de page) */
+.avail-inline {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.avail-inline-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 180ms var(--ease-std);
+}
+
+.avail-inline-action:hover {
+  color: var(--accent-hover);
+}
+
+.avail-inline-action svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 200ms var(--ease-expo);
+}
+
+.avail-inline-action:hover svg {
+  transform: translateX(3px);
+}
+
+.contact-avail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--band-dark-mute);
+}
+
+.contact-grid h2 {
+  color: var(--band-dark-ink);
+  font-size: clamp(32px, 4.6vw, 56px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--band-dark-rule);
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--band-dark-rule);
+}
+
+.contact-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.contact-label {
+  font-size: 14px;
+  color: var(--band-dark-mute);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2.2vw, 23px);
+  font-weight: 600;
+  color: var(--band-dark-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 180ms var(--ease-std);
+}
+
+.contact-link:hover {
+  color: #9bc8ec;
+  text-decoration: underline;
+}
+
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(242, 245, 249, 0.11);
+  color: var(--band-dark-ink);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 180ms var(--ease-std),
+    transform 180ms var(--ease-expo);
+}
+
+.contact-copy-btn:hover {
+  background: rgba(242, 245, 249, 0.2);
+}
+
+.contact-copy-btn:active {
+  transform: scale(0.98);
+}
+
+.contact-copy-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.contact-ext-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--band-dark-mute);
+  flex-shrink: 0;
+  transition: transform 200ms var(--ease-expo), color 180ms var(--ease-std);
+}
+
+.contact-row:hover .contact-ext-icon {
+  color: var(--band-dark-ink);
+  transform: translate(2px, -2px);
+}
+
+.footer-colophon {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: clamp(44px, 6vw, 72px);
+  padding-top: 20px;
+  border-top: 1px solid var(--band-dark-rule);
+  font-size: 14px;
+  color: var(--band-dark-mute);
+}
+
+@media (max-width: 820px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
